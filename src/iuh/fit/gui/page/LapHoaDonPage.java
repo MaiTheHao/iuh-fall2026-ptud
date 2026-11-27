@@ -194,7 +194,7 @@ public class LapHoaDonPage extends AbstractPage {
 
 		this.lineModel.setColumnIdentifiers(new Object[] { "",
 				I18nReaderUtil.get("app.hoaDon.loai"),
-				I18nReaderUtil.get("app.phuTung.ma"), I18nReaderUtil.get("app.phuTung.ten"),
+				I18nReaderUtil.get("app.hoaDon.ma"), I18nReaderUtil.get("app.hoaDon.ten"),
 				I18nReaderUtil.get("app.phieuNhap.soLuong"), I18nReaderUtil.get("app.phieuNhap.donGia"),
 				I18nReaderUtil.get("app.phieuNhap.thanhTien"), I18nReaderUtil.get("app.common.actions") });
 		Theme.styleTable(this.tblDong);

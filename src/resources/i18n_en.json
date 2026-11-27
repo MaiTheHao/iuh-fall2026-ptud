@@ -660,6 +660,8 @@
 			"loiDichVu": "Please select a service.",
 			"themPhuTung": "Add Spare Part",
 			"loai": "Type",
+			"ma": "ID",
+			"ten": "Name",
 			"loiPhieuTiepNhan": "Reception ticket not selected",
 			"loiChiTietTrong": "No line items added",
 			"loiSoLuong": "Quantity must be greater than 0",
