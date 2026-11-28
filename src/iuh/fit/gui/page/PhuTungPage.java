@@ -226,7 +226,7 @@ public class PhuTungPage extends AbstractPage {
             phuTung.getMoTa(),
             phuTung.getDonGiaNhap(),
             phuTung.getSoLuongTon(),
-            phuTung.getMaNhaCungCap()
+            phuTung.getNhaCungCap().getMaNhaCungCap()
         });
       }
 
@@ -327,7 +327,7 @@ public class PhuTungPage extends AbstractPage {
             phuTung.getAnhUrl(),
             phuTung.getDonGiaNhap(),
             phuTung.getSoLuongTon(),
-            phuTung.getMaNhaCungCap());
+            phuTung.getNhaCungCap().getMaNhaCungCap());
   }
 
   private boolean taoPhuTung(PhuTungFormPanel form) {
@@ -345,7 +345,7 @@ public class PhuTungPage extends AbstractPage {
               data.anhUrl(),
               data.donGiaNhap(),
               0,
-              data.maNhaCungCap()));
+              new NhaCungCap(data.maNhaCungCap())));
       ThongBao.thongTin(this, "app.common.create_succeed");
       return true;
     } catch (IllegalArgumentException e) {
@@ -372,7 +372,7 @@ public class PhuTungPage extends AbstractPage {
               data.anhUrl(),
               data.donGiaNhap(),
               phuTung.getSoLuongTon(),
-              data.maNhaCungCap()));
+              new NhaCungCap(data.maNhaCungCap())));
       ThongBao.thongTin(this, "app.common.update_succeed");
       return true;
     } catch (IllegalArgumentException e) {

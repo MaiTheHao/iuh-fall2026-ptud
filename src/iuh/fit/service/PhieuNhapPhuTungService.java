@@ -8,6 +8,7 @@ import iuh.fit.dto.PaginatedResult;
 import iuh.fit.entity.ChiTietPhieuNhapPhuTung;
 import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuNhapPhuTung;
+import iuh.fit.entity.PhuTung;
 import iuh.fit.enumeration.LoaiMa;
 import iuh.fit.util.TextNormalizerUtil;
 
@@ -120,9 +121,12 @@ public class PhieuNhapPhuTungService {
 			phieu.setMaPhieuNhap(this.maService.genMa(scope, LoaiMa.PN));
 			phieu.setNgayTao(now);
 			phieu.setNhanVien(user);
+			for (ChiTietPhieuNhapPhuTung ct : danhSachGop) {
+				ct.setPhieuNhap(phieu);
+			}
 			this.phieuNhapDAO.insert(scope, phieu, danhSachGop);
 			for (ChiTietPhieuNhapPhuTung ct : danhSachGop) {
-				this.phuTungService.increaseStock(scope, ct.getMaPhuTung(), ct.getSoLuong());
+				this.phuTungService.increaseStock(scope, ct.getPhuTung().getMaSanPham(), ct.getSoLuong());
 			}
 			scope.commit();
 		}
@@ -139,14 +143,14 @@ public class PhieuNhapPhuTungService {
 	private List<ChiTietPhieuNhapPhuTung> gopChiTietTrung(List<ChiTietPhieuNhapPhuTung> chiTiets) {
 		Map<String, ChiTietPhieuNhapPhuTung> map = new LinkedHashMap<>();
 		for (ChiTietPhieuNhapPhuTung ct : chiTiets) {
-			String ma = ct.getMaPhuTung().trim();
+			String ma = ct.getPhuTung().getMaSanPham().trim();
 			if (map.containsKey(ma)) {
 				ChiTietPhieuNhapPhuTung tonTai = map.get(ma);
 				tonTai.setSoLuong(tonTai.getSoLuong() + ct.getSoLuong());
 				tonTai.setDonGiaNhap(ct.getDonGiaNhap());
 			} else {
 				ChiTietPhieuNhapPhuTung moi = new ChiTietPhieuNhapPhuTung();
-				moi.setMaPhuTung(ma);
+				moi.setPhuTung(new PhuTung(ma));
 				moi.setSoLuong(ct.getSoLuong());
 				moi.setDonGiaNhap(ct.getDonGiaNhap());
 				map.put(ma, moi);
@@ -167,7 +171,8 @@ public class PhieuNhapPhuTungService {
 		}
 
 		for (ChiTietPhieuNhapPhuTung ct : chiTiets) {
-			if (ct.getMaPhuTung() == null || ct.getMaPhuTung().isBlank()) {
+			if (ct.getPhuTung() == null || ct.getPhuTung().getMaSanPham() == null
+					|| ct.getPhuTung().getMaSanPham().isBlank()) {
 				throw new IllegalArgumentException(ERROR_PART_REQUIRED);
 			}
 			if (ct.getSoLuong() <= 0) {

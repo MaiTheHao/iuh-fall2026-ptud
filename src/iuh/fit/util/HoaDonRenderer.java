@@ -234,7 +234,7 @@ public final class HoaDonRenderer {
         veO(graphics, layNhan("sdt"),
                 khachHang == null ? null : khachHang.getSdt(), x2, phai2, y + 18);
         veO(graphics, layNhan("bienSo"),
-                data.phieuTiepNhan().getBienSo(), x1, phai1, y + 38);
+                data.phieuTiepNhan().getXe().getBienSo(), x1, phai1, y + 38);
         veO(graphics, layNhan("nhanVienPhuTrach"),
                 nhanVien == null ? null : nhanVien.getHoTen(), x2, phai2, y + 38);
 

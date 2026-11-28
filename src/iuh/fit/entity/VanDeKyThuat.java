@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 public class VanDeKyThuat {
     private String maVanDe;
-    private String maPhieuTiepNhan;
+    private PhieuTiepNhan phieuTiepNhan;
     private String tieuDe;
     private String moTa;
     private int mucDoUuTien;
@@ -17,10 +17,10 @@ public class VanDeKyThuat {
     public VanDeKyThuat() {
     }
 
-    public VanDeKyThuat(String maVanDe, String maPhieuTiepNhan, String tieuDe, String moTa, int mucDoUuTien,
+    public VanDeKyThuat(String maVanDe, PhieuTiepNhan phieuTiepNhan, String tieuDe, String moTa, int mucDoUuTien,
             String giaiPhap, TrangThaiVanDeKyThuat khachHangDongY, LocalDateTime ngayTao) {
         this.maVanDe = maVanDe;
-        this.maPhieuTiepNhan = maPhieuTiepNhan;
+        this.phieuTiepNhan = phieuTiepNhan;
         this.tieuDe = tieuDe;
         this.moTa = moTa;
         this.mucDoUuTien = mucDoUuTien;
@@ -37,12 +37,12 @@ public class VanDeKyThuat {
         this.maVanDe = maVanDe;
     }
 
-    public String getMaPhieuTiepNhan() {
-        return maPhieuTiepNhan;
+    public PhieuTiepNhan getPhieuTiepNhan() {
+        return phieuTiepNhan;
     }
 
-    public void setMaPhieuTiepNhan(String maPhieuTiepNhan) {
-        this.maPhieuTiepNhan = maPhieuTiepNhan;
+    public void setPhieuTiepNhan(PhieuTiepNhan phieuTiepNhan) {
+        this.phieuTiepNhan = phieuTiepNhan;
     }
 
     public String getTieuDe() {

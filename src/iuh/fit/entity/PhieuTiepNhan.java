@@ -13,7 +13,7 @@ public class PhieuTiepNhan {
     private TrangThaiPhieuTiepNhan trangThai;
     private NhanVien nhanVien;
     private KhachHang khachHang;
-    private String bienSo;
+    private Xe xe;
     private List<VanDeKyThuat> danhSachVanDeKyThuat = new ArrayList<>();
 
     public PhieuTiepNhan() {
@@ -24,14 +24,14 @@ public class PhieuTiepNhan {
     }
 
     public PhieuTiepNhan(String maPhieuTiepNhan, LocalDateTime ngayTao, String moTa, TrangThaiPhieuTiepNhan trangThai,
-            NhanVien nhanVien, KhachHang khachHang, String bienSo) {
+            NhanVien nhanVien, KhachHang khachHang, Xe xe) {
         this.maPhieuTiepNhan = maPhieuTiepNhan;
         this.ngayTao = ngayTao;
         this.moTa = moTa;
         this.trangThai = trangThai;
         this.nhanVien = nhanVien;
         this.khachHang = khachHang;
-        this.bienSo = bienSo;
+        this.xe = xe;
     }
 
     public String getMaPhieuTiepNhan() {
@@ -82,12 +82,12 @@ public class PhieuTiepNhan {
         this.khachHang = khachHang;
     }
 
-    public String getBienSo() {
-        return bienSo;
+    public Xe getXe() {
+        return xe;
     }
 
-    public void setBienSo(String bienSo) {
-        this.bienSo = bienSo;
+    public void setXe(Xe xe) {
+        this.xe = xe;
     }
 
     public List<VanDeKyThuat> getDanhSachVanDeKyThuat() {

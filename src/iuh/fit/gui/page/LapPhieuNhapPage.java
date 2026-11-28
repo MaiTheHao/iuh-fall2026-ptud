@@ -311,7 +311,7 @@ public class LapPhieuNhapPage extends AbstractPage {
 				}
 
 				ChiTietPhieuNhapPhuTung ct = new ChiTietPhieuNhapPhuTung();
-				ct.setMaPhuTung(maPhuTung);
+				ct.setPhuTung(new PhuTung(maPhuTung));
 				ct.setSoLuong(qty);
 				ct.setDonGiaNhap(price);
 				listChiTiet.add(ct);

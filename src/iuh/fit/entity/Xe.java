@@ -2,20 +2,15 @@ package iuh.fit.entity;
 
 public class Xe {
     private String bienSo;
-    private String maDoiXe;
+    private DoiXe doiXe;
     private int odo;
-    private String maHangXe;
-    private String maDongXe;
-    private String tenHangXe;
-    private String tenDongXe;
-    private int namSX;
 
     public Xe() {
     }
 
-    public Xe(String bienSo, String maDoiXe, int odo) {
+    public Xe(String bienSo, DoiXe doiXe, int odo) {
         this.bienSo = bienSo;
-        this.maDoiXe = maDoiXe;
+        this.doiXe = doiXe;
         this.odo = odo;
     }
 
@@ -27,52 +22,12 @@ public class Xe {
         this.bienSo = bienSo;
     }
 
-    public String getMaDoiXe() {
-        return maDoiXe;
+    public DoiXe getDoiXe() {
+        return doiXe;
     }
 
-    public void setMaDoiXe(String maDoiXe) {
-        this.maDoiXe = maDoiXe;
-    }
-
-    public String getMaHangXe() {
-        return maHangXe;
-    }
-
-    public void setMaHangXe(String maHangXe) {
-        this.maHangXe = maHangXe;
-    }
-
-    public String getMaDongXe() {
-        return maDongXe;
-    }
-
-    public void setMaDongXe(String maDongXe) {
-        this.maDongXe = maDongXe;
-    }
-
-    public String getTenHangXe() {
-        return tenHangXe;
-    }
-
-    public void setTenHangXe(String tenHangXe) {
-        this.tenHangXe = tenHangXe;
-    }
-
-    public String getTenDongXe() {
-        return tenDongXe;
-    }
-
-    public void setTenDongXe(String tenDongXe) {
-        this.tenDongXe = tenDongXe;
-    }
-
-    public int getNamSX() {
-        return namSX;
-    }
-
-    public void setNamSX(int namSX) {
-        this.namSX = namSX;
+    public void setDoiXe(DoiXe doiXe) {
+        this.doiXe = doiXe;
     }
 
     public int getOdo() {

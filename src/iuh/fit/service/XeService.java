@@ -5,6 +5,7 @@ import iuh.fit.dao.TransactionScope;
 import iuh.fit.dao.XeDAO;
 import iuh.fit.dto.DanhSachXeCriteria;
 import iuh.fit.dto.PaginatedResult;
+import iuh.fit.entity.DoiXe;
 import iuh.fit.entity.Xe;
 import iuh.fit.util.TextNormalizerUtil;
 
@@ -151,13 +152,14 @@ public class XeService {
             throw new IllegalArgumentException(ERROR_BIEN_SO);
         }
 
-        if (xe.getMaDoiXe() == null || xe.getMaDoiXe().isBlank()) {
+        if (xe.getDoiXe() == null || xe.getDoiXe().getMaDoiXe() == null
+                || xe.getDoiXe().getMaDoiXe().isBlank()) {
             throw new IllegalArgumentException("app.danhMucXe.khongTimThay");
         }
 
-        if (!this.doiXeDAO.existsById(xe.getMaDoiXe().trim())) {
-            throw new IllegalArgumentException("app.danhMucXe.khongTimThay");
-        }
+        DoiXe doiXe = this.doiXeDAO.findById(xe.getDoiXe().getMaDoiXe().trim())
+                .orElseThrow(() -> new IllegalArgumentException("app.danhMucXe.khongTimThay"));
+        xe.setDoiXe(doiXe);
 
         if (xe.getOdo() < 0) {
             throw new IllegalArgumentException(ERROR_ODO);
@@ -178,22 +180,23 @@ public class XeService {
         }
 
         if (criteria.maHangXe() != null && !criteria.maHangXe().isBlank()
-                && !criteria.maHangXe().equalsIgnoreCase(xe.getMaHangXe())) {
+                && !criteria.maHangXe().equalsIgnoreCase(
+                        xe.getDoiXe().getDongXe().getHangXe().getMaHangXe())) {
             return false;
         }
 
         if (criteria.maDongXe() != null && !criteria.maDongXe().isBlank()
-                && !criteria.maDongXe().equals(xe.getMaDongXe())) {
+                && !criteria.maDongXe().equals(xe.getDoiXe().getDongXe().getMaDongXe())) {
             return false;
         }
 
         if (criteria.namSXTu() != null
-                && xe.getNamSX() < criteria.namSXTu()) {
+                && xe.getDoiXe().getNamSX() < criteria.namSXTu()) {
             return false;
         }
 
         if (criteria.namSXDen() != null
-                && xe.getNamSX() > criteria.namSXDen()) {
+                && xe.getDoiXe().getNamSX() > criteria.namSXDen()) {
             return false;
         }
 
@@ -210,7 +213,8 @@ public class XeService {
         if (criteria.timNhanh() != null
                 && !criteria.timNhanh().isBlank()) {
             String combined = xe.getBienSo() + " "
-                    + xe.getTenHangXe() + " " + xe.getTenDongXe();
+                    + xe.getDoiXe().getDongXe().getHangXe().getTen() + " "
+                    + xe.getDoiXe().getDongXe().getTen();
 
             if (!TextNormalizerUtil.normalize(combined)
                     .contains(TextNormalizerUtil.normalize(criteria.timNhanh()))) {

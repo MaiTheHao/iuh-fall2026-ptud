@@ -11,7 +11,7 @@ description: Enforce Gara Ô tô Lúa Java 17 Swing + FlatLaf frontend conventio
 - MUST: every screen = `AbstractPage` subclass in `gui/page` with `render()` + `getTitleKey()`, registered in `PageRegistry` + `MenuRegistry`.
 - MUST: navigate with `goTo(XxxPage.class)`; NEVER `new XxxPage()` in a listener.
 - MUST: `render()` re-run calls `clearActionListeners(...)` before re-attaching.
-- MUST: listener does only 3 things: read UI → wrap DTO → call SERVICE → show result via `ThongBao`. NO validation/calculation in listeners.
+- MUST: listener does only 3 things: read UI -> wrap DTO -> call SERVICE -> show result via `ThongBao`. NO validation/calculation in listeners.
 - Fixed desktop target: window `1280×800` (maximize on login); `LayoutHeader` 52px; row height `34` (`44` with action column, `72` with thumbnail). MUST NOT use percentage dividers, `getScreenSize`, `setResizeWeight`, or resize reflow.
 
 ## 2. Theme
@@ -25,15 +25,15 @@ description: Enforce Gara Ô tô Lúa Java 17 Swing + FlatLaf frontend conventio
 ## 3. Management screen
 
 - MUST: one full-width `ManagementPanel` (filter bar, `setAddAction`, optional `setBatchAction`, optional checkbox column, `addActionColumn`, pagination); `setRowDoubleClickListener` opens edit.
-- MUST: `enableMultiSelection(true)` BEFORE `setHeaders(...)`; column 0 becomes checkbox → data columns +1; use index constants, no magic numbers.
+- MUST: `enableMultiSelection(true)` BEFORE `setHeaders(...)`; column 0 becomes checkbox -> data columns +1; use index constants, no magic numbers.
 - MUST NOT: add own filter debounce timer (ManagementPanel has 300ms); use `JSplitPane`/`ManagementFormPanel` on migrated screens (legacy only: `DoiMatKhauPage`, `LapHoaDonPage`).
 - Action icons: `pencil` (edit), `trash-2` (delete). Icon PNG MUST exist in `src/resources/icons` (missing = silently invisible).
 - Only `ManagementPanel`, `ChonSanPhamDialog`, `ComboTimKiem` may create `new Timer`.
-- Batch: confirm once with count; run row by row in try/catch (a rejected row MUST NOT abort loop); all ok → `app.common.delete_succeed`, else `*_batch_*_result` with `success/total`.
+- Batch: confirm once with count; run row by row in try/catch (a rejected row MUST NOT abort loop); all ok -> `app.common.delete_succeed`, else `*_batch_*_result` with `success/total`.
 
 ## 4. Forms & dialogs
 
-- MUST: create/update via `BaseFormDialog(new BaseFormDialogConfig(owner, titleKey, form, onSave, chieuCao[, chiDoc]))`; `showAndGet()` true → reload.
+- MUST: create/update via `BaseFormDialog(new BaseFormDialogConfig(owner, titleKey, form, onSave, chieuCao[, chiDoc]))`; `showAndGet()` true -> reload.
 - Width fixed `760`; height = explicit page constants `CHIEU_CAO_TAO/SUA/CHI_TIET` (cap `800`, min `520×320`). MUST NOT compute height from field count. Wrap content in `Theme.contentPanel(12)`.
 - `onSave` MUST return `false` (dialog stays open) on validation/service failure; `true` only after service success.
 - One panel class per dialog: `XxxTaoFormPanel` / `XxxSuaFormPanel` extend abstract `XxxFormPanel` (fields, `napDuLieu`, `layDuLieu`, `validateInput`, hooks `dungBoCuc()`, `kiemTraRieng()`; shared rules in `kiemTraChung()`). NO mode flag, NO `if (mode == …)`, NEVER reuse a panel instance across dialogs/table.
@@ -47,21 +47,21 @@ description: Enforce Gara Ô tô Lúa Java 17 Swing + FlatLaf frontend conventio
 
 ## 5. Pickers
 
-- Unbounded dataset (customer, part, vehicle) MUST use modal picker extending `ChonSanPhamDialog<T>`; `showDialog()` → `Optional<KetQuaChon<T>>`; one instance per open (2nd call → `IllegalStateException`). NEVER a combo box.
-- Picker loads via `service.search(criteria)` → `.items()`; NEVER pass a preloaded `List`. Search covers code+name+description, `TextNormalizerUtil.normalize`, debounce 250ms. Put every DB-expressible filter in `DanhSach…Criteria`; only display-mapped filters (e.g. in-stock-only) filter in `taiDuLieu`. Full-load uses `PaginatedResult.PAGE_SIZE_TAI_TOAN_BO`, `page = 1`. Truncation notice only from `PaginatedResult.tongSoKetQuaCanBao`.
+- Unbounded dataset (customer, part, vehicle) MUST use modal picker extending `ChonSanPhamDialog<T>`; `showDialog()` -> `Optional<KetQuaChon<T>>`; one instance per open (2nd call -> `IllegalStateException`). NEVER a combo box.
+- Picker loads via `service.search(criteria)` -> `.items()`; NEVER pass a preloaded `List`. Search covers code+name+description, `TextNormalizerUtil.normalize`, debounce 250ms. Put every DB-expressible filter in `DanhSach…Criteria`; only display-mapped filters (e.g. in-stock-only) filter in `taiDuLieu`. Full-load uses `PaginatedResult.PAGE_SIZE_TAI_TOAN_BO`, `page = 1`. Truncation notice only from `PaginatedResult.tongSoKetQuaCanBao`.
 - Sole exception: `ComboTimKiem<T>` for quick lookup by a unique key (phone, plate) inside a data-entry form: `page=1,pageSize=10`, debounce 300ms, max 10 rows, selection fills related fields. NEVER for catalogues.
 
 ## 6. Messages & i18n
 
-- ALL user messages via `ThongBao` (`thongTin`, `canhBao`, `loi(parent,key|exception)`, `xacNhan`, `*Dinh Dang` variants). Catch `IllegalArgumentException`/`IllegalStateException` → pass key to `ThongBao.loi`.
+- ALL user messages via `ThongBao` (`thongTin`, `canhBao`, `loi(parent,key|exception)`, `xacNhan`, `*Dinh Dang` variants). Catch `IllegalArgumentException`/`IllegalStateException` -> pass key to `ThongBao.loi`.
 - Every label, tooltip, placeholder, dialog message MUST be an i18n key present in BOTH `src/resources/i18n_vn.json` and `i18n_en.json` (identical key sets).
 
 ## 7. Control naming
 
 - Format: `prefix` + PascalCase Vietnamese-no-accent suffix (`btnLuu`, `txtHoTen`).
 - Prefixes: `btn` JButton · `lbl` JLabel · `txt` JTextField · `txa` JTextArea · `chk` JCheckBox · `rad` JRadioButton · `cmb` JComboBox/ComboTimKiem · `lst` JList · `tbl` JTable · `mnu` JMenuBar/JMenu · `mni` JMenuItem · `frm` JFrame · `pnl` JPanel · `dlg` JDialog.
-- MUST: apply to fields, `static final` controls, and new/modified params & locals. Custom component follows its base (`AccountBox extends JPanel` → `pnlAccount`).
-- MUST NOT: `rdo` prefix; stacked type words (`btnButtonLuu`); prefix on `AbstractPage` (not `frm`); prefix on non-controls (services, DAOs, DTOs, workers, timers, listeners, icons → plain camelCase). Non-control constants → `UPPER_SNAKE_CASE`.
+- MUST: apply to fields, `static final` controls, and new/modified params & locals. Custom component follows its base (`AccountBox extends JPanel` -> `pnlAccount`).
+- MUST NOT: `rdo` prefix; stacked type words (`btnButtonLuu`); prefix on `AbstractPage` (not `frm`); prefix on non-controls (services, DAOs, DTOs, workers, timers, listeners, icons -> plain camelCase). Non-control constants -> `UPPER_SNAKE_CASE`.
 - Rename MUST hit every occurrence (decl, `new`, listeners, enable/disable, add/remove) with no behavior/layout/i18n change.
 
 ## 8. Verify before accepting a diff (all EMPTY / exit 0)
@@ -76,5 +76,5 @@ grep -rn 'new Timer' src/iuh/fit/gui   # only ManagementPanel, ChonSanPhamDialog
 javac --release 17 -encoding UTF-8 -d bin -cp "lib/*:src" $(find src -name "*.java")
 ```
 
-- i18n parity: flatten `i18n_vn.json` vs `i18n_en.json` → both "missing" lists MUST be empty.
-- Naming audit: scan control field declarations (type → prefix table above) → `violations: 0`.
+- i18n parity: flatten `i18n_vn.json` vs `i18n_en.json` -> both "missing" lists MUST be empty.
+- Naming audit: scan control field declarations (type -> prefix table above) -> `violations: 0`.

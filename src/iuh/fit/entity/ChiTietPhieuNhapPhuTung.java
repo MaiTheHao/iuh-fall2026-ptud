@@ -1,35 +1,35 @@
 package iuh.fit.entity;
 
 public class ChiTietPhieuNhapPhuTung {
-    private String maPhieuNhap;
-    private String maPhuTung;
+    private PhieuNhapPhuTung phieuNhap;
+    private PhuTung phuTung;
     private int soLuong;
     private Double donGiaNhap;
 
     public ChiTietPhieuNhapPhuTung() {
     }
 
-    public ChiTietPhieuNhapPhuTung(String maPhieuNhap, String maPhuTung, int soLuong, Double donGiaNhap) {
-        this.maPhieuNhap = maPhieuNhap;
-        this.maPhuTung = maPhuTung;
+    public ChiTietPhieuNhapPhuTung(PhieuNhapPhuTung phieuNhap, PhuTung phuTung, int soLuong, Double donGiaNhap) {
+        this.phieuNhap = phieuNhap;
+        this.phuTung = phuTung;
         this.soLuong = soLuong;
         this.donGiaNhap = donGiaNhap;
     }
 
-    public String getMaPhieuNhap() {
-        return maPhieuNhap;
+    public PhieuNhapPhuTung getPhieuNhap() {
+        return phieuNhap;
     }
 
-    public void setMaPhieuNhap(String maPhieuNhap) {
-        this.maPhieuNhap = maPhieuNhap;
+    public void setPhieuNhap(PhieuNhapPhuTung phieuNhap) {
+        this.phieuNhap = phieuNhap;
     }
 
-    public String getMaPhuTung() {
-        return maPhuTung;
+    public PhuTung getPhuTung() {
+        return phuTung;
     }
 
-    public void setMaPhuTung(String maPhuTung) {
-        this.maPhuTung = maPhuTung;
+    public void setPhuTung(PhuTung phuTung) {
+        this.phuTung = phuTung;
     }
 
     public int getSoLuong() {

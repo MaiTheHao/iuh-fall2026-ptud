@@ -16,6 +16,10 @@ public class NhaCungCap {
 
   public NhaCungCap() {}
 
+  public NhaCungCap(String maNhaCungCap) {
+    this.maNhaCungCap = maNhaCungCap;
+  }
+
   public NhaCungCap(String maNhaCungCap,
           String tenNhaCungCap,
           String sdt,

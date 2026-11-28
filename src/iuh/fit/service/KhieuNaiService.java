@@ -23,9 +23,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class KhieuNaiService {
 
@@ -51,7 +49,8 @@ public class KhieuNaiService {
     private final MaService maService = new MaService();
 
     public KhieuNai create(KhieuNaiFormData data) throws SQLException {
-        this.validate(data);
+        KhieuNai khieuNai = new KhieuNai();
+        this.validate(data, khieuNai);
 
         NhanVien nguoiDung = AppContext.getInstance().getCurrentUser();
         String maNhanVien = nguoiDung == null ? null : nguoiDung.getMaNhanVien();
@@ -61,9 +60,6 @@ public class KhieuNaiService {
 
         LocalDateTime now = LocalDateTime.now();
 
-        KhieuNai khieuNai = new KhieuNai();
-        khieuNai.setMaKhachHang(data.maKhachHang().trim());
-        khieuNai.setMaPhieuTiepNhan(data.maPhieuTiepNhan().trim());
         khieuNai.setNoiDung(data.noiDung().trim());
         khieuNai.setTrangThai(TrangThaiKhieuNai.CHUA_XU_LY);
         khieuNai.setNgayTao(now);
@@ -84,24 +80,16 @@ public class KhieuNaiService {
 
         List<KhieuNai> danhSachKhieuNai = this.khieuNaiDAO.findAll();
 
-        Map<String, String> tenKhachHangTheoMa = new HashMap<>();
-        for (KhachHang khachHang : this.khachHangDAO.findAll()) {
-            tenKhachHangTheoMa.putIfAbsent(
-                    khachHang.getMaKhachHang(),
-                    khachHang.getHoTen() == null ? "" : khachHang.getHoTen());
-        }
-
         List<KhieuNaiView> views = new ArrayList<>();
         for (KhieuNai khieuNai : danhSachKhieuNai) {
-            String tenKhachHang = tenKhachHangTheoMa.get(khieuNai.getMaKhachHang());
-            if (tenKhachHang == null) {
-                tenKhachHang = "";
-            }
+            String tenKhachHang = khieuNai.getKhachHang() == null || khieuNai.getKhachHang().getHoTen() == null
+                    ? ""
+                    : khieuNai.getKhachHang().getHoTen();
             if (this.matches(khieuNai, tenKhachHang, filter)) {
                 views.add(new KhieuNaiView(
                         khieuNai.getMaKhieuNai(),
                         tenKhachHang,
-                        khieuNai.getMaPhieuTiepNhan(),
+                        khieuNai.getPhieuTiepNhan().getMaPhieuTiepNhan(),
                         khieuNai.getNoiDung(),
                         khieuNai.getTrangThai(),
                         khieuNai.getNgayTao()));
@@ -166,7 +154,7 @@ public class KhieuNaiService {
         }
     }
 
-    private void validate(KhieuNaiFormData data) throws SQLException {
+    private void validate(KhieuNaiFormData data, KhieuNai khieuNai) throws SQLException {
         if (data == null) {
             throw new IllegalArgumentException(ERROR_DU_LIEU);
         }
@@ -184,9 +172,8 @@ public class KhieuNaiService {
         }
 
         String maKhachHang = data.maKhachHang().trim();
-        if (this.khachHangDAO.findById(maKhachHang).isEmpty()) {
-            throw new IllegalArgumentException(ERROR_KHACH_HANG_NOT_FOUND);
-        }
+        KhachHang khachHang = this.khachHangDAO.findById(maKhachHang)
+                .orElseThrow(() -> new IllegalArgumentException(ERROR_KHACH_HANG_NOT_FOUND));
 
         PhieuTiepNhan phieu = this.phieuTiepNhanDAO.findById(data.maPhieuTiepNhan().trim())
                 .orElseThrow(() -> new IllegalArgumentException(ERROR_PHIEU_NOT_FOUND));
@@ -200,6 +187,9 @@ public class KhieuNaiService {
         if (phieu.getTrangThai() == TrangThaiPhieuTiepNhan.DA_HUY) {
             throw new IllegalArgumentException(ERROR_PHIEU_DA_HUY);
         }
+
+        khieuNai.setKhachHang(khachHang);
+        khieuNai.setPhieuTiepNhan(phieu);
     }
 
     private void kiemTraChuyenTrangThai(TrangThaiKhieuNai hienTai, TrangThaiKhieuNai moi) {
@@ -223,7 +213,7 @@ public class KhieuNaiService {
         if (!this.containsText(filter.tenKhachHang(), tenKhachHang)) {
             return false;
         }
-        if (!this.containsText(filter.maPhieuTiepNhan(), khieuNai.getMaPhieuTiepNhan())) {
+        if (!this.containsText(filter.maPhieuTiepNhan(), khieuNai.getPhieuTiepNhan().getMaPhieuTiepNhan())) {
             return false;
         }
         if (!this.containsText(filter.noiDung(), khieuNai.getNoiDung())) {
@@ -240,7 +230,7 @@ public class KhieuNaiService {
         }
         if (!this.isBlank(filter.timNhanh())) {
             String combined = khieuNai.getMaKhieuNai() + " " + tenKhachHang + " "
-                    + khieuNai.getMaPhieuTiepNhan() + " " + khieuNai.getNoiDung();
+                    + khieuNai.getPhieuTiepNhan().getMaPhieuTiepNhan() + " " + khieuNai.getNoiDung();
             if (!TextNormalizerUtil.normalize(combined)
                     .contains(TextNormalizerUtil.normalize(filter.timNhanh()))) {
                 return false;

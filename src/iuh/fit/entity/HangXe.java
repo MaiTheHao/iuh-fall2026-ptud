@@ -7,6 +7,10 @@ public class HangXe {
     public HangXe() {
     }
 
+    public HangXe(String maHangXe) {
+        this.maHangXe = maHangXe;
+    }
+
     public HangXe(String maHangXe, String ten) {
         this.maHangXe = maHangXe;
         this.ten = ten;

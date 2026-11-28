@@ -4,6 +4,7 @@ import iuh.fit.core.config.DatabaseConfig;
 import iuh.fit.entity.ChiTietHoaDon;
 import iuh.fit.entity.DichVu;
 import iuh.fit.entity.HoaDon;
+import iuh.fit.entity.NhaCungCap;
 import iuh.fit.entity.PhieuTiepNhan;
 import iuh.fit.entity.PhuTung;
 import iuh.fit.entity.SanPham;
@@ -291,8 +292,10 @@ public final class HoaDonDAO extends BaseDao<HoaDon> {
                 // Sản phẩm đã bị xoá khỏi danh mục: chỉ còn tham chiếu theo mã.
                 return new PhuTung(maSanPham);
             }
+            String maNhaCungCap = rs.getString("maNhaCungCap");
             return new PhuTung(maSanPham, tenPhuTung, rs.getString("ptMoTa"), rs.getString("ptAnhUrl"),
-                    rs.getDouble("donGiaNhap"), rs.getInt("soLuongTon"), rs.getString("maNhaCungCap"));
+                    rs.getDouble("donGiaNhap"), rs.getInt("soLuongTon"),
+                    maNhaCungCap == null ? null : new NhaCungCap(maNhaCungCap));
         }
         String tenDichVu = rs.getString("tenDichVu");
         if (tenDichVu == null) {

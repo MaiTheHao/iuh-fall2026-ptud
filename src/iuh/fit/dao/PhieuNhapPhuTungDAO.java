@@ -4,6 +4,7 @@ import iuh.fit.core.config.DatabaseConfig;
 import iuh.fit.entity.ChiTietPhieuNhapPhuTung;
 import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuNhapPhuTung;
+import iuh.fit.entity.PhuTung;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -46,8 +47,8 @@ public final class PhieuNhapPhuTungDAO extends BaseDao<PhieuNhapPhuTung> {
 
                 if (rs.getString("maPhuTung") != null) {
                     ChiTietPhieuNhapPhuTung chiTiet = new ChiTietPhieuNhapPhuTung();
-                    chiTiet.setMaPhieuNhap(maPhieuNhap);
-                    chiTiet.setMaPhuTung(rs.getString("maPhuTung"));
+                    chiTiet.setPhieuNhap(phieu);
+                    chiTiet.setPhuTung(new PhuTung(rs.getString("maPhuTung")));
                     chiTiet.setSoLuong(rs.getInt("soLuong"));
                     chiTiet.setDonGiaNhap(rs.getDouble("donGiaNhap"));
                     phieu.getDanhSachChiTietPhieuNhap().add(chiTiet);
@@ -63,7 +64,7 @@ public final class PhieuNhapPhuTungDAO extends BaseDao<PhieuNhapPhuTung> {
             return Optional.empty();
         }
         PhieuNhapPhuTung phieu = found.get();
-        phieu.setDanhSachChiTietPhieuNhap(this.loadChiTiet(scope.getConnection(), maPhieuNhap));
+        phieu.setDanhSachChiTietPhieuNhap(this.loadChiTiet(scope.getConnection(), phieu));
         return Optional.of(phieu);
     }
 
@@ -90,8 +91,8 @@ public final class PhieuNhapPhuTungDAO extends BaseDao<PhieuNhapPhuTung> {
         if (chiTiets != null && !chiTiets.isEmpty()) {
             try (PreparedStatement psChiTiet = scope.getConnection().prepareStatement(sqlChiTiet)) {
                 for (ChiTietPhieuNhapPhuTung ct : chiTiets) {
-                    psChiTiet.setString(1, phieu.getMaPhieuNhap());
-                    psChiTiet.setString(2, ct.getMaPhuTung());
+                    psChiTiet.setString(1, ct.getPhieuNhap().getMaPhieuNhap());
+                    psChiTiet.setString(2, ct.getPhuTung().getMaSanPham());
                     psChiTiet.setInt(3, ct.getSoLuong());
                     psChiTiet.setDouble(4, ct.getDonGiaNhap());
                     psChiTiet.addBatch();
@@ -134,7 +135,8 @@ public final class PhieuNhapPhuTungDAO extends BaseDao<PhieuNhapPhuTung> {
         return phieu;
     }
 
-    private List<ChiTietPhieuNhapPhuTung> loadChiTiet(Connection connection, String maPhieuNhap) throws SQLException {
+    private List<ChiTietPhieuNhapPhuTung> loadChiTiet(Connection connection, PhieuNhapPhuTung phieu)
+            throws SQLException {
         String sqlChiTiet = """
                 SELECT maPhieuNhap, maPhuTung, soLuong, donGiaNhap
                 FROM ChiTietPhieuNhapPhuTung
@@ -142,12 +144,12 @@ public final class PhieuNhapPhuTungDAO extends BaseDao<PhieuNhapPhuTung> {
                 """;
         List<ChiTietPhieuNhapPhuTung> chiTietList = new ArrayList<>();
         try (PreparedStatement psChiTiet = connection.prepareStatement(sqlChiTiet)) {
-            psChiTiet.setString(1, maPhieuNhap);
+            psChiTiet.setString(1, phieu.getMaPhieuNhap());
             try (ResultSet rsChiTiet = psChiTiet.executeQuery()) {
                 while (rsChiTiet.next()) {
                     ChiTietPhieuNhapPhuTung chiTiet = new ChiTietPhieuNhapPhuTung();
-                    chiTiet.setMaPhieuNhap(rsChiTiet.getString("maPhieuNhap"));
-                    chiTiet.setMaPhuTung(rsChiTiet.getString("maPhuTung"));
+                    chiTiet.setPhieuNhap(phieu);
+                    chiTiet.setPhuTung(new PhuTung(rsChiTiet.getString("maPhuTung")));
                     chiTiet.setSoLuong(rsChiTiet.getInt("soLuong"));
                     chiTiet.setDonGiaNhap(rsChiTiet.getDouble("donGiaNhap"));
                     chiTietList.add(chiTiet);

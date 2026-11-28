@@ -5,7 +5,7 @@ import iuh.fit.enumeration.LoaiSanPham;
 public class PhuTung extends SanPham {
     private Double donGiaNhap;
     private int soLuongTon;
-    private String maNhaCungCap;
+    private NhaCungCap nhaCungCap;
 
     public PhuTung() {
     }
@@ -14,11 +14,11 @@ public class PhuTung extends SanPham {
         super(maSanPham, null, null, null);
     }
 
-    public PhuTung(String maSanPham, String tenSanPham, String moTa, String anhUrl, Double donGiaNhap, int soLuongTon, String maNhaCungCap) {
+    public PhuTung(String maSanPham, String tenSanPham, String moTa, String anhUrl, Double donGiaNhap, int soLuongTon, NhaCungCap nhaCungCap) {
         super(maSanPham, tenSanPham, moTa, anhUrl);
         this.donGiaNhap = donGiaNhap;
         this.soLuongTon = soLuongTon;
-        this.maNhaCungCap = maNhaCungCap;
+        this.nhaCungCap = nhaCungCap;
     }
 
     @Override
@@ -42,11 +42,11 @@ public class PhuTung extends SanPham {
         this.soLuongTon = soLuongTon;
     }
 
-    public String getMaNhaCungCap() {
-        return maNhaCungCap;
+    public NhaCungCap getNhaCungCap() {
+        return nhaCungCap;
     }
 
-    public void setMaNhaCungCap(String maNhaCungCap) {
-        this.maNhaCungCap = maNhaCungCap;
+    public void setNhaCungCap(NhaCungCap nhaCungCap) {
+        this.nhaCungCap = nhaCungCap;
     }
 }

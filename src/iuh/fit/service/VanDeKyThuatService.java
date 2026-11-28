@@ -151,7 +151,7 @@ public class VanDeKyThuatService {
                 String maVanDeCu = this.isBlank(dong.maVanDe()) ? null : dong.maVanDe().trim();
                 VanDeKyThuat vanDe = new VanDeKyThuat();
                 vanDe.setMaVanDe(maVanDeCu);
-                vanDe.setMaPhieuTiepNhan(maPhieu);
+                vanDe.setPhieuTiepNhan(phieu);
                 vanDe.setTieuDe(dong.tieuDe());
                 vanDe.setMoTa(dong.moTa());
                 vanDe.setMucDoUuTien(dong.mucDoUuTien());
@@ -197,11 +197,14 @@ public class VanDeKyThuatService {
     }
 
     private void chuanHoaDuLieu(VanDeKyThuat vanDe) {
-        String maPhieu = vanDe.getMaPhieuTiepNhan() == null ? "" : vanDe.getMaPhieuTiepNhan().trim();
+        PhieuTiepNhan phieu = vanDe.getPhieuTiepNhan();
+        String maPhieu = phieu == null || phieu.getMaPhieuTiepNhan() == null
+                ? ""
+                : phieu.getMaPhieuTiepNhan().trim();
         if (maPhieu.isBlank()) {
             throw new IllegalArgumentException(ERROR_MA_PHIEU);
         }
-        vanDe.setMaPhieuTiepNhan(maPhieu);
+        vanDe.setPhieuTiepNhan(new PhieuTiepNhan(maPhieu));
 
         String tieuDe = vanDe.getTieuDe() == null ? "" : vanDe.getTieuDe().trim();
         if (tieuDe.isBlank()) {

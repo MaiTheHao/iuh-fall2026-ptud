@@ -139,9 +139,11 @@ public final class DanhMucXeService {
     }
 
     public DongXe taoDongXe(String maHangXe, String ten) throws SQLException {
-        if (maHangXe == null || maHangXe.isBlank() || hangXeDAO.findById(maHangXe).isEmpty()) {
+        if (maHangXe == null || maHangXe.isBlank()) {
             throw new IllegalArgumentException(ERROR_KHONG_TIM_THAY);
         }
+        HangXe hangXe = hangXeDAO.findById(maHangXe)
+                .orElseThrow(() -> new IllegalArgumentException(ERROR_KHONG_TIM_THAY));
         if (ten == null) {
             throw new IllegalArgumentException(ERROR_TEN);
         }
@@ -155,7 +157,7 @@ public final class DanhMucXeService {
         if (dongXeDAO.existsByHangAndTen(maHangXe, ten)) {
             throw new IllegalArgumentException(ERROR_TRUNG_TEN);
         }
-        DongXe dongXe = new DongXe(maService.genMa(LoaiMa.DX), maHangXe, ten, null);
+        DongXe dongXe = new DongXe(maService.genMa(LoaiMa.DX), hangXe, ten);
         dongXeDAO.insert(dongXe);
         return dongXe;
     }
@@ -165,8 +167,9 @@ public final class DanhMucXeService {
                 || dongXeDAO.findById(dongXe.getMaDongXe()).isEmpty()) {
             throw new IllegalArgumentException(ERROR_KHONG_TIM_THAY);
         }
-        if (dongXe.getMaHangXe() == null || dongXe.getMaHangXe().isBlank()
-                || hangXeDAO.findById(dongXe.getMaHangXe()).isEmpty()) {
+        HangXe hangXe = dongXe.getHangXe();
+        if (hangXe == null || hangXe.getMaHangXe() == null || hangXe.getMaHangXe().isBlank()
+                || hangXeDAO.findById(hangXe.getMaHangXe()).isEmpty()) {
             throw new IllegalArgumentException(ERROR_KHONG_TIM_THAY);
         }
         if (dongXe.getTen() == null) {
@@ -179,12 +182,12 @@ public final class DanhMucXeService {
         if (ten.length() > 100) {
             throw new IllegalArgumentException(ERROR_TEN_QUA_DAI);
         }
-        for (DongXe other : dongXeDAO.findByHang(dongXe.getMaHangXe())) {
+        for (DongXe other : dongXeDAO.findByHang(hangXe.getMaHangXe())) {
             if (!other.getMaDongXe().equals(dongXe.getMaDongXe()) && other.getTen().equals(ten)) {
                 throw new IllegalArgumentException(ERROR_TRUNG_TEN);
             }
         }
-        dongXeDAO.update(new DongXe(dongXe.getMaDongXe(), dongXe.getMaHangXe(), ten, null));
+        dongXeDAO.update(new DongXe(dongXe.getMaDongXe(), hangXe, ten));
     }
 
     public void xoaDongXe(String maDongXe) throws SQLException {
@@ -198,9 +201,11 @@ public final class DanhMucXeService {
     }
 
     public DoiXe taoDoiXe(String maDongXe, int namSX) throws SQLException {
-        if (maDongXe == null || maDongXe.isBlank() || dongXeDAO.findById(maDongXe).isEmpty()) {
+        if (maDongXe == null || maDongXe.isBlank()) {
             throw new IllegalArgumentException(ERROR_KHONG_TIM_THAY);
         }
+        DongXe dongXe = dongXeDAO.findById(maDongXe)
+                .orElseThrow(() -> new IllegalArgumentException(ERROR_KHONG_TIM_THAY));
         int maxNam = namSxLonNhat();
         if (namSX < NAM_SX_NHO_NHAT || namSX > maxNam) {
             throw new IllegalArgumentException(ERROR_NAM_SX);
@@ -208,7 +213,7 @@ public final class DanhMucXeService {
         if (doiXeDAO.existsByDongAndNam(maDongXe, namSX)) {
             throw new IllegalArgumentException(ERROR_TRUNG_TEN);
         }
-        DoiXe doiXe = new DoiXe(maService.genMa(LoaiMa.DO), maDongXe, namSX, null, null, null);
+        DoiXe doiXe = new DoiXe(maService.genMa(LoaiMa.DO), dongXe, namSX);
         doiXeDAO.insert(doiXe);
         return doiXe;
     }
@@ -218,15 +223,16 @@ public final class DanhMucXeService {
                 || doiXeDAO.findById(doiXe.getMaDoiXe()).isEmpty()) {
             throw new IllegalArgumentException(ERROR_KHONG_TIM_THAY);
         }
-        if (doiXe.getMaDongXe() == null || doiXe.getMaDongXe().isBlank()
-                || dongXeDAO.findById(doiXe.getMaDongXe()).isEmpty()) {
+        if (doiXe.getDongXe() == null || doiXe.getDongXe().getMaDongXe() == null
+                || doiXe.getDongXe().getMaDongXe().isBlank()
+                || dongXeDAO.findById(doiXe.getDongXe().getMaDongXe()).isEmpty()) {
             throw new IllegalArgumentException(ERROR_KHONG_TIM_THAY);
         }
         int maxNam = namSxLonNhat();
         if (doiXe.getNamSX() < NAM_SX_NHO_NHAT || doiXe.getNamSX() > maxNam) {
             throw new IllegalArgumentException(ERROR_NAM_SX);
         }
-        for (DoiXe other : doiXeDAO.findByDong(doiXe.getMaDongXe())) {
+        for (DoiXe other : doiXeDAO.findByDong(doiXe.getDongXe().getMaDongXe())) {
             if (!other.getMaDoiXe().equals(doiXe.getMaDoiXe()) && other.getNamSX() == doiXe.getNamSX()) {
                 throw new IllegalArgumentException(ERROR_TRUNG_TEN);
             }

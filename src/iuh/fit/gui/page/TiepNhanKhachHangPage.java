@@ -77,7 +77,9 @@ public class TiepNhanKhachHangPage extends AbstractPage {
                   null,
                   1,
                   UiConstants.SO_GOI_Y)).items(),
-          xe -> xe.getBienSo() + " - " + xe.getTenHangXe() + " - " + xe.getTenDongXe() + " - " + xe.getNamSX(),
+          xe -> xe.getBienSo() + " - " + xe.getDoiXe().getDongXe().getHangXe().getTen()
+                  + " - " + xe.getDoiXe().getDongXe().getTen()
+                  + " - " + xe.getDoiXe().getNamSX(),
           Xe::getBienSo);
 
   private final JComboBox<HangXe> cmbHangXe = new JComboBox<>();
@@ -214,11 +216,11 @@ public class TiepNhanKhachHangPage extends AbstractPage {
     this.dangCapNhat = true;
     try {
       this.taiGoiYHangXe();
-      this.chonHangXe(xe.getMaHangXe());
+      this.chonHangXe(xe.getDoiXe().getDongXe().getHangXe().getMaHangXe());
       this.taiGoiYDongXe();
-      this.chonDongXe(xe.getMaDongXe());
+      this.chonDongXe(xe.getDoiXe().getDongXe().getMaDongXe());
       this.taiGoiYDoiXe();
-      this.chonDoiXe(xe.getMaDoiXe());
+      this.chonDoiXe(xe.getDoiXe().getMaDoiXe());
       this.hangXeDaNap = this.maHangDaChon();
       this.txtOdo.setText(String.valueOf(xe.getOdo()));
     } finally {

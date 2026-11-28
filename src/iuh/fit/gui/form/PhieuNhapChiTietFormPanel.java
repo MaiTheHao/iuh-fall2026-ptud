@@ -95,7 +95,7 @@ public final class PhieuNhapChiTietFormPanel extends FormFieldPanel {
     for (ChiTietPhieuNhapPhuTung chiTiet : phieu.getDanhSachChiTietPhieuNhap()) {
       double donGia = chiTiet.getDonGiaNhap() == null ? 0.0 : chiTiet.getDonGiaNhap();
       this.modelChiTiet.addRow(new Object[]{
-          chiTiet.getMaPhuTung(),
+          chiTiet.getPhuTung().getMaSanPham(),
           chiTiet.getSoLuong(),
           CURRENCY.format(donGia),
           CURRENCY.format(chiTiet.getSoLuong() * donGia)

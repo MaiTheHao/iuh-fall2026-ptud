@@ -132,9 +132,9 @@ public class XePage extends AbstractPage {
       for (Xe xe : ketQua.items()) {
         rows.add(new Object[] {
             xe.getBienSo(),
-            xe.getTenHangXe(),
-            xe.getTenDongXe(),
-            xe.getNamSX(),
+            xe.getDoiXe().getDongXe().getHangXe().getTen(),
+            xe.getDoiXe().getDongXe().getTen(),
+            xe.getDoiXe().getNamSX(),
             xe.getOdo()
         });
       }
@@ -153,9 +153,9 @@ public class XePage extends AbstractPage {
 
   private XeFormData taoFormData(Xe xe) {
     return new XeFormData(xe.getBienSo(),
-            xe.getMaHangXe(),
-            xe.getMaDongXe(),
-            xe.getMaDoiXe(),
+            xe.getDoiXe().getDongXe().getHangXe().getMaHangXe(),
+            xe.getDoiXe().getDongXe().getMaDongXe(),
+            xe.getDoiXe().getMaDoiXe(),
             xe.getOdo());
   }
 
@@ -300,9 +300,9 @@ public class XePage extends AbstractPage {
 
       XeFormPanel form = new XeFormPanel(false);
       this.napHangXe(form);
-      form.chonHangXe(xe.getMaHangXe());
+      form.chonHangXe(xe.getDoiXe().getDongXe().getHangXe().getMaHangXe());
       this.napDongXe(form);
-      form.chonDongXe(xe.getMaDongXe());
+      form.chonDongXe(xe.getDoiXe().getDongXe().getMaDongXe());
       this.napDoiXe(form);
       form.napDuLieu(this.taoFormData(xe));
       this.ganGoiYHangXe(form);
@@ -334,7 +334,7 @@ public class XePage extends AbstractPage {
     try {
       Xe xe = new Xe();
       xe.setBienSo(data.bienSo());
-      xe.setMaDoiXe(data.maDoiXe());
+      xe.setDoiXe(new DoiXe(data.maDoiXe()));
       xe.setOdo(data.odo() == null ? 0 : data.odo());
 
       this.xeService.create(xe);
@@ -357,7 +357,7 @@ public class XePage extends AbstractPage {
     XeFormData data = form.layDuLieu();
 
     try {
-      xe.setMaDoiXe(data.maDoiXe());
+      xe.setDoiXe(new DoiXe(data.maDoiXe()));
       xe.setOdo(data.odo() == null ? 0 : data.odo());
 
       this.xeService.update(xe);

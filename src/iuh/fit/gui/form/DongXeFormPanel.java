@@ -59,12 +59,16 @@ public class DongXeFormPanel extends FormFieldPanel {
   public void napDuLieu(DongXe dongXe) {
     this.txtMa.setText(dongXe == null || dongXe.getMaDongXe() == null ? "" : dongXe.getMaDongXe());
     this.txtTen.setText(dongXe == null || dongXe.getTen() == null ? "" : dongXe.getTen());
-    this.chonHangXe(dongXe == null ? null : dongXe.getMaHangXe());
+    this.chonHangXe(dongXe == null || dongXe.getHangXe() == null
+            ? null : dongXe.getHangXe().getMaHangXe());
   }
 
   public DongXe layDuLieu() {
     String ma = this.txtMa.getText().trim();
-    return new DongXe(ma.isBlank() ? null : ma, this.layMaHangXe(), this.layTen(), null);
+    String maHangXe = this.layMaHangXe();
+    return new DongXe(ma.isBlank() ? null : ma,
+            maHangXe == null ? null : new HangXe(maHangXe),
+            this.layTen());
   }
 
   public final boolean validateInput() {

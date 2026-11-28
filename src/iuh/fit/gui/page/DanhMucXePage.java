@@ -265,7 +265,7 @@ public final class DanhMucXePage extends AbstractPage {
       List<Object[]> rows = new ArrayList<>();
       for (DongXe dongXe : this.danhMucXeService.getDanhSachDongXe(
               hangXe == null ? null : hangXe.getMaHangXe())) {
-        rows.add(new Object[] {dongXe.getMaDongXe(), dongXe.getTenHangXe(), dongXe.getTen()});
+        rows.add(new Object[] {dongXe.getMaDongXe(), dongXe.getHangXe().getTen(), dongXe.getTen()});
       }
       this.duLieuDong = rows;
       this.trangDong = this.hienThi(this.pnlDong, rows, this.trangDong);
@@ -281,13 +281,14 @@ public final class DanhMucXePage extends AbstractPage {
       List<Object[]> rows = new ArrayList<>();
       for (DoiXe doiXe : this.danhMucXeService.getDanhSachDoiXe(
               dongXe == null ? null : dongXe.getMaDongXe())) {
-        if (hangXe != null && !hangXe.getMaHangXe().equals(doiXe.getMaHangXe())) {
+        if (hangXe != null && !hangXe.getMaHangXe()
+                .equals(doiXe.getDongXe().getHangXe().getMaHangXe())) {
           continue;
         }
         rows.add(new Object[] {
             doiXe.getMaDoiXe(),
-            doiXe.getTenHangXe(),
-            doiXe.getTenDongXe(),
+            doiXe.getDongXe().getHangXe().getTen(),
+            doiXe.getDongXe().getTen(),
             doiXe.getNamSX()});
       }
       this.duLieuDoi = rows;
@@ -548,7 +549,8 @@ public final class DanhMucXePage extends AbstractPage {
       DoiXe doiXe = this.danhMucXeService.getDoiXe(ma);
       DoiXeFormPanel form = new DoiXeFormPanel(false);
       form.napDanhSachHang(this.danhMucXeService.getDanhSachHangXe());
-      form.napDanhSachDong(this.danhMucXeService.getDanhSachDongXe(doiXe.getMaHangXe()));
+      form.napDanhSachDong(this.danhMucXeService.getDanhSachDongXe(
+              doiXe.getDongXe().getHangXe().getMaHangXe()));
       form.napDuLieu(doiXe);
       form.getHangXeCombo().addActionListener(e -> this.napDongChoForm(form));
 
@@ -622,7 +624,7 @@ public final class DanhMucXePage extends AbstractPage {
     DongXe data = form.layDuLieu();
 
     try {
-      this.danhMucXeService.taoDongXe(data.getMaHangXe(), data.getTen());
+      this.danhMucXeService.taoDongXe(data.getHangXe().getMaHangXe(), data.getTen());
       ThongBao.thongTin(this, "app.common.create_succeed");
       return true;
     } catch (IllegalArgumentException e) {
@@ -660,7 +662,7 @@ public final class DanhMucXePage extends AbstractPage {
     DoiXe data = form.layDuLieu();
 
     try {
-      this.danhMucXeService.taoDoiXe(data.getMaDongXe(), data.getNamSX());
+      this.danhMucXeService.taoDoiXe(data.getDongXe().getMaDongXe(), data.getNamSX());
       ThongBao.thongTin(this, "app.common.create_succeed");
       return true;
     } catch (IllegalArgumentException e) {

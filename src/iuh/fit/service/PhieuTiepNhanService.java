@@ -12,6 +12,7 @@ import iuh.fit.entity.HoaDon;
 import iuh.fit.entity.KhachHang;
 import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuTiepNhan;
+import iuh.fit.entity.Xe;
 import iuh.fit.enumeration.LoaiMa;
 import iuh.fit.enumeration.TrangThaiHoaDon;
 import iuh.fit.enumeration.TrangThaiPhieuTiepNhan;
@@ -228,7 +229,7 @@ public class PhieuTiepNhanService {
             if (this.matches(phieu, tenKhachHang, sdt, filter)) {
                 views.add(new PhieuTiepNhanView(
                         phieu.getMaPhieuTiepNhan(),
-                        phieu.getBienSo(),
+                        phieu.getXe().getBienSo(),
                         tenKhachHang,
                         sdt,
                         phieu.getMoTa(),
@@ -278,15 +279,16 @@ public class PhieuTiepNhanService {
         if (this.maKhachHangCua(phieu).isBlank()) {
             throw new IllegalArgumentException(ERROR_KHACH_HANG);
         }
-        if (phieu.getBienSo() == null || phieu.getBienSo().isBlank()) {
+        if (phieu.getXe() == null || phieu.getXe().getBienSo() == null
+                || phieu.getXe().getBienSo().isBlank()) {
             throw new IllegalArgumentException(ERROR_BIEN_SO);
         }
         if (this.khachHangDAO.findById(scope, this.maKhachHangCua(phieu)).isEmpty()) {
             throw new IllegalArgumentException(ERROR_KHACH_HANG_NOT_FOUND);
         }
-        if (this.xeDAO.findById(scope, phieu.getBienSo()).isEmpty()) {
-            throw new IllegalArgumentException(ERROR_BIEN_SO_NOT_FOUND);
-        }
+        Xe xe = this.xeDAO.findById(scope, phieu.getXe().getBienSo())
+                .orElseThrow(() -> new IllegalArgumentException(ERROR_BIEN_SO_NOT_FOUND));
+        phieu.setXe(xe);
     }
 
     private void kiemTraChuyenTrangThai(TrangThaiPhieuTiepNhan hienTai, TrangThaiPhieuTiepNhan moi) {
@@ -311,7 +313,7 @@ public class PhieuTiepNhanService {
         if (!this.containsText(filter.maPhieuTiepNhan(), phieu.getMaPhieuTiepNhan())) {
             return false;
         }
-        if (!this.containsText(filter.bienSo(), phieu.getBienSo())) {
+        if (!this.containsText(filter.bienSo(), phieu.getXe().getBienSo())) {
             return false;
         }
         if (!this.containsText(filter.tenKhachHang(), tenKhachHang)) {
@@ -333,7 +335,7 @@ public class PhieuTiepNhanService {
             return false;
         }
         if (!this.isBlank(filter.timNhanh())) {
-            String combined = phieu.getMaPhieuTiepNhan() + " " + phieu.getBienSo() + " "
+            String combined = phieu.getMaPhieuTiepNhan() + " " + phieu.getXe().getBienSo() + " "
                     + tenKhachHang + " " + sdt + " " + phieu.getMoTa();
             if (!TextNormalizerUtil.normalize(combined)
                     .contains(TextNormalizerUtil.normalize(filter.timNhanh()))) {

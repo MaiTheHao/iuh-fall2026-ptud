@@ -167,14 +167,18 @@ public class PhuTungService {
             throw new IllegalArgumentException(ERROR_QUANTITY);
         }
 
-        if (phuTung.getMaNhaCungCap() == null || phuTung.getMaNhaCungCap().isBlank()) {
+        NhaCungCap nhaCungCap = phuTung.getNhaCungCap();
+        if (nhaCungCap == null || nhaCungCap.getMaNhaCungCap() == null
+                || nhaCungCap.getMaNhaCungCap().isBlank()) {
             throw new IllegalArgumentException(ERROR_SUPPLIER);
         }
 
-        Optional<NhaCungCap> nhaCungCap = this.nhaCungCapDAO.findById(phuTung.getMaNhaCungCap());
-        if (nhaCungCap.isEmpty() || nhaCungCap.get().getTrangThai() != TrangThaiNhaCungCap.HOAT_DONG) {
+        NhaCungCap nhaCungCapDayDu = this.nhaCungCapDAO.findById(nhaCungCap.getMaNhaCungCap().trim())
+                .orElseThrow(() -> new IllegalArgumentException(ERROR_SUPPLIER));
+        if (nhaCungCapDayDu.getTrangThai() != TrangThaiNhaCungCap.HOAT_DONG) {
             throw new IllegalArgumentException(ERROR_SUPPLIER);
         }
+        phuTung.setNhaCungCap(nhaCungCapDayDu);
     }
 
     private boolean matches(PhuTung item, DanhSachPhuTungCriteria filter) {
@@ -217,7 +221,7 @@ public class PhuTungService {
         }
 
         if (filter.maNhaCungCap() != null && !filter.maNhaCungCap().isBlank()
-                && !filter.maNhaCungCap().equals(item.getMaNhaCungCap())) {
+                && !filter.maNhaCungCap().equals(item.getNhaCungCap().getMaNhaCungCap())) {
             return false;
         }
 

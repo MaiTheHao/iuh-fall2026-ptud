@@ -75,21 +75,21 @@ public class DoiXeFormPanel extends FormFieldPanel {
   }
 
   public void napDuLieu(DoiXe doiXe) {
+    DongXe dongXe = doiXe == null ? null : doiXe.getDongXe();
     this.txtMa.setText(doiXe == null || doiXe.getMaDoiXe() == null ? "" : doiXe.getMaDoiXe());
-    this.chonHangXe(doiXe == null ? null : doiXe.getMaHangXe());
-    this.chonDongXe(doiXe == null ? null : doiXe.getMaDongXe());
+    this.chonHangXe(dongXe == null || dongXe.getHangXe() == null
+            ? null : dongXe.getHangXe().getMaHangXe());
+    this.chonDongXe(dongXe == null ? null : dongXe.getMaDongXe());
     this.txtNam.setText(doiXe == null || doiXe.getNamSX() <= 0 ? "" : String.valueOf(doiXe.getNamSX()));
   }
 
   public DoiXe layDuLieu() {
     String ma = this.txtMa.getText().trim();
     Integer namSX = this.layNamSX();
+    String maDongXe = this.layMaDongXe();
     return new DoiXe(ma.isBlank() ? null : ma,
-            this.layMaDongXe(),
-            namSX == null ? 0 : namSX,
-            this.layMaHangXe(),
-            null,
-            null);
+            maDongXe == null ? null : new DongXe(maDongXe),
+            namSX == null ? 0 : namSX);
   }
 
   public Integer layNamSX() {

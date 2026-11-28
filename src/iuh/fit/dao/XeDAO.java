@@ -1,6 +1,9 @@
 package iuh.fit.dao;
 
 import iuh.fit.core.config.DatabaseConfig;
+import iuh.fit.entity.DoiXe;
+import iuh.fit.entity.DongXe;
+import iuh.fit.entity.HangXe;
 import iuh.fit.entity.Xe;
 
 import java.sql.Connection;
@@ -80,7 +83,7 @@ public final class XeDAO extends BaseDao<Xe> {
 
         try (PreparedStatement ps = scope.getConnection().prepareStatement(sql)) {
             ps.setString(1, xe.getBienSo());
-            ps.setString(2, xe.getMaDoiXe());
+            ps.setString(2, xe.getDoiXe().getMaDoiXe());
             ps.setInt(3, xe.getOdo());
 
             return ps.executeUpdate() > 0;
@@ -103,7 +106,7 @@ public final class XeDAO extends BaseDao<Xe> {
                 """;
 
         try (PreparedStatement ps = scope.getConnection().prepareStatement(sql)) {
-            ps.setString(1, xe.getMaDoiXe());
+            ps.setString(1, xe.getDoiXe().getMaDoiXe());
             ps.setInt(2, xe.getOdo());
             ps.setString(3, xe.getBienSo());
 
@@ -168,15 +171,20 @@ public final class XeDAO extends BaseDao<Xe> {
 
     @Override
     protected Xe mapRow(ResultSet rs) throws SQLException {
-        Xe xe = new Xe(
-                rs.getString("bienSo"),
+        HangXe hangXe = new HangXe(
+                rs.getString("maHangXe"),
+                rs.getString("tenHangXe"));
+        DongXe dongXe = new DongXe(
+                rs.getString("maDongXe"),
+                hangXe,
+                rs.getString("tenDongXe"));
+        DoiXe doiXe = new DoiXe(
                 rs.getString("maDoiXe"),
+                dongXe,
+                rs.getInt("namSX"));
+        return new Xe(
+                rs.getString("bienSo"),
+                doiXe,
                 rs.getInt("odo"));
-        xe.setMaHangXe(rs.getString("maHangXe"));
-        xe.setMaDongXe(rs.getString("maDongXe"));
-        xe.setTenHangXe(rs.getString("tenHangXe"));
-        xe.setTenDongXe(rs.getString("tenDongXe"));
-        xe.setNamSX(rs.getInt("namSX"));
-        return xe;
     }
 }

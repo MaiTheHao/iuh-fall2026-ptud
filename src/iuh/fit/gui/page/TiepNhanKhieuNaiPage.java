@@ -155,7 +155,8 @@ public class TiepNhanKhieuNaiPage extends AbstractPage {
     private boolean khopTuKhoa(PhieuTiepNhan phieu, String tuKhoa) {
         String maPhieu = phieu.getMaPhieuTiepNhan() == null
                 ? "" : phieu.getMaPhieuTiepNhan().toLowerCase();
-        String bienSo = phieu.getBienSo() == null ? "" : phieu.getBienSo().toLowerCase();
+        String bienSo = phieu.getXe() == null || phieu.getXe().getBienSo() == null
+                ? "" : phieu.getXe().getBienSo().toLowerCase();
 
         return maPhieu.contains(tuKhoa) || bienSo.contains(tuKhoa);
     }
@@ -163,7 +164,7 @@ public class TiepNhanKhieuNaiPage extends AbstractPage {
     private PhieuTiepNhanView taoPhieuView(PhieuTiepNhan phieu) {
         return new PhieuTiepNhanView(
                 phieu.getMaPhieuTiepNhan(),
-                phieu.getBienSo(),
+                phieu.getXe().getBienSo(),
                 this.khachHangDangChon.getHoTen(),
                 this.khachHangDangChon.getSdt(),
                 phieu.getMoTa(),

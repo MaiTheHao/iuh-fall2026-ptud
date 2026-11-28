@@ -2,18 +2,20 @@ package iuh.fit.entity;
 
 public class DongXe {
     private String maDongXe;
-    private String maHangXe;
+    private HangXe hangXe;
     private String ten;
-    private String tenHangXe;
 
     public DongXe() {
     }
 
-    public DongXe(String maDongXe, String maHangXe, String ten, String tenHangXe) {
+    public DongXe(String maDongXe) {
         this.maDongXe = maDongXe;
-        this.maHangXe = maHangXe;
+    }
+
+    public DongXe(String maDongXe, HangXe hangXe, String ten) {
+        this.maDongXe = maDongXe;
+        this.hangXe = hangXe;
         this.ten = ten;
-        this.tenHangXe = tenHangXe;
     }
 
     public String getMaDongXe() {
@@ -24,12 +26,12 @@ public class DongXe {
         this.maDongXe = maDongXe;
     }
 
-    public String getMaHangXe() {
-        return maHangXe;
+    public HangXe getHangXe() {
+        return hangXe;
     }
 
-    public void setMaHangXe(String maHangXe) {
-        this.maHangXe = maHangXe;
+    public void setHangXe(HangXe hangXe) {
+        this.hangXe = hangXe;
     }
 
     public String getTen() {
@@ -38,14 +40,6 @@ public class DongXe {
 
     public void setTen(String ten) {
         this.ten = ten;
-    }
-
-    public String getTenHangXe() {
-        return tenHangXe;
-    }
-
-    public void setTenHangXe(String tenHangXe) {
-        this.tenHangXe = tenHangXe;
     }
 
     @Override

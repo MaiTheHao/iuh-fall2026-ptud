@@ -7,8 +7,8 @@ description: Enforce Gara Ô tô Lúa Java 17 backend conventions for files unde
 
 ## 1. Layering
 
-- MUST: `GUI → SERVICE → DAO → DB`. Each layer imports only the layer below + `entity, dto, enumeration, exception, util, core`.
-- MUST NOT: DAO→DAO call; SQL/`PreparedStatement`/`Connection` in SERVICE (only `TransactionScope` allowed); `javax.swing.*` in service/dao/entity/dto; JDBC connection opened outside `DatabaseConfig` / `TransactionScope`.
+- MUST: `GUI -> SERVICE -> DAO -> DB`. Each layer imports only the layer below + `entity, dto, enumeration, exception, util, core`.
+- MUST NOT: DAO->DAO call; SQL/`PreparedStatement`/`Connection` in SERVICE (only `TransactionScope` allowed); `javax.swing.*` in service/dao/entity/dto; JDBC connection opened outside `DatabaseConfig` / `TransactionScope`.
 - MUST: utility classes `final`, private ctor `throw new AssertionError("Utility class")`, static methods only.
 
 ## 2. Entity & DTO
@@ -19,10 +19,10 @@ description: Enforce Gara Ô tô Lúa Java 17 backend conventions for files unde
 ## 3. DAO
 
 - MUST: extend `BaseDao<T>`, 1 table per DAO; declare `throws SQLException`; never swallow exceptions.
-- MUST: single row → `Optional<T>`; multi row → `List<T>`. NEVER `return null`.
+- MUST: single row -> `Optional<T>`; multi row -> `List<T>`. NEVER `return null`.
 - MUST: SQL in text blocks `"""`, UPPERCASE keywords, `?` bindings. NEVER concatenate variables into SQL.
 - MUST: map rows via private `mapRow(ResultSet)`.
-- MUST: every write has an overload taking `Connection conn`; if given → use it, do not close/commit; if `null` → open from `DatabaseConfig` with try-with-resources.
+- MUST: every write has an overload taking `Connection conn`; if given -> use it, do not close/commit; if `null` -> open from `DatabaseConfig` with try-with-resources.
 - DAO NEVER commits.
 
 ## 4. Service
@@ -37,7 +37,7 @@ description: Enforce Gara Ô tô Lúa Java 17 backend conventions for files unde
 - MUST: multi-table write or atomic business-ID generation uses
   `try (TransactionScope scope = new TransactionScope())`, passes `scope.getConnection()` to every DAO call, calls `scope.commit()` once at the end.
 - MUST NOT: sequential multi-DAO writes without `TransactionScope`; catch-and-continue inside the scope (must roll back).
-- Business-ID duplicate key → retry inside the transaction, max 3.
+- Business-ID duplicate key -> retry inside the transaction, max 3.
 
 ## 6. Java 17 style
 

@@ -2,22 +2,20 @@ package iuh.fit.entity;
 
 public class DoiXe {
     private String maDoiXe;
-    private String maDongXe;
+    private DongXe dongXe;
     private int namSX;
-    private String maHangXe;
-    private String tenHangXe;
-    private String tenDongXe;
 
     public DoiXe() {
     }
 
-    public DoiXe(String maDoiXe, String maDongXe, int namSX, String maHangXe, String tenHangXe, String tenDongXe) {
+    public DoiXe(String maDoiXe) {
         this.maDoiXe = maDoiXe;
-        this.maDongXe = maDongXe;
+    }
+
+    public DoiXe(String maDoiXe, DongXe dongXe, int namSX) {
+        this.maDoiXe = maDoiXe;
+        this.dongXe = dongXe;
         this.namSX = namSX;
-        this.maHangXe = maHangXe;
-        this.tenHangXe = tenHangXe;
-        this.tenDongXe = tenDongXe;
     }
 
     public String getMaDoiXe() {
@@ -28,12 +26,12 @@ public class DoiXe {
         this.maDoiXe = maDoiXe;
     }
 
-    public String getMaDongXe() {
-        return maDongXe;
+    public DongXe getDongXe() {
+        return dongXe;
     }
 
-    public void setMaDongXe(String maDongXe) {
-        this.maDongXe = maDongXe;
+    public void setDongXe(DongXe dongXe) {
+        this.dongXe = dongXe;
     }
 
     public int getNamSX() {
@@ -46,31 +44,7 @@ public class DoiXe {
 
     @Override
     public String toString() {
-        String ten = this.tenDongXe == null ? "" : this.tenDongXe;
+        String ten = this.dongXe == null || this.dongXe.getTen() == null ? "" : this.dongXe.getTen();
         return ten.isEmpty() ? this.maDoiXe : ten + " - " + this.namSX;
-    }
-
-    public String getMaHangXe() {
-        return maHangXe;
-    }
-
-    public void setMaHangXe(String maHangXe) {
-        this.maHangXe = maHangXe;
-    }
-
-    public String getTenHangXe() {
-        return tenHangXe;
-    }
-
-    public void setTenHangXe(String tenHangXe) {
-        this.tenHangXe = tenHangXe;
-    }
-
-    public String getTenDongXe() {
-        return tenDongXe;
-    }
-
-    public void setTenDongXe(String tenDongXe) {
-        this.tenDongXe = tenDongXe;
     }
 }

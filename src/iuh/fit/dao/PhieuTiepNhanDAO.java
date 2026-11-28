@@ -5,6 +5,7 @@ import iuh.fit.entity.KhachHang;
 import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuTiepNhan;
 import iuh.fit.entity.VanDeKyThuat;
+import iuh.fit.entity.Xe;
 import iuh.fit.enumeration.TrangThaiVanDeKyThuat;
 import iuh.fit.enumeration.TrangThaiPhieuTiepNhan;
 
@@ -33,7 +34,7 @@ public final class PhieuTiepNhanDAO extends BaseDao<PhieuTiepNhan> {
                 return Optional.empty();
             }
             PhieuTiepNhan phieuTiepNhan = found.get();
-            phieuTiepNhan.setDanhSachVanDeKyThuat(this.loadDanhSachVanDeKyThuat(connection, maPhieuTiepNhan));
+            phieuTiepNhan.setDanhSachVanDeKyThuat(this.loadDanhSachVanDeKyThuat(connection, phieuTiepNhan));
             return Optional.of(phieuTiepNhan);
         }
     }
@@ -46,7 +47,7 @@ public final class PhieuTiepNhanDAO extends BaseDao<PhieuTiepNhan> {
         }
         PhieuTiepNhan phieuTiepNhan = found.get();
         phieuTiepNhan.setDanhSachVanDeKyThuat(
-                this.loadDanhSachVanDeKyThuat(scope.getConnection(), maPhieuTiepNhan));
+                this.loadDanhSachVanDeKyThuat(scope.getConnection(), phieuTiepNhan));
         return Optional.of(phieuTiepNhan);
     }
 
@@ -59,7 +60,7 @@ public final class PhieuTiepNhanDAO extends BaseDao<PhieuTiepNhan> {
         }
         PhieuTiepNhan phieuTiepNhan = found.get();
         phieuTiepNhan.setDanhSachVanDeKyThuat(
-                this.loadDanhSachVanDeKyThuat(scope.getConnection(), maPhieuTiepNhan));
+                this.loadDanhSachVanDeKyThuat(scope.getConnection(), phieuTiepNhan));
         return Optional.of(phieuTiepNhan);
     }
 
@@ -76,11 +77,13 @@ public final class PhieuTiepNhanDAO extends BaseDao<PhieuTiepNhan> {
         phieuTiepNhan.setTrangThai(TrangThaiPhieuTiepNhan.valueOf(rs.getString("trangThai")));
         phieuTiepNhan.setNhanVien(new NhanVien(rs.getString("maNhanVien")));
         phieuTiepNhan.setKhachHang(new KhachHang(rs.getString("maKhachHang")));
-        phieuTiepNhan.setBienSo(rs.getString("bienSo"));
+        Xe xe = new Xe();
+        xe.setBienSo(rs.getString("bienSo"));
+        phieuTiepNhan.setXe(xe);
         return phieuTiepNhan;
     }
 
-    private List<VanDeKyThuat> loadDanhSachVanDeKyThuat(Connection connection, String maPhieuTiepNhan)
+    private List<VanDeKyThuat> loadDanhSachVanDeKyThuat(Connection connection, PhieuTiepNhan phieuTiepNhan)
             throws SQLException {
         String sqlCon = """
                 SELECT maVanDe, maPhieuTiepNhan, tieuDe, moTa,
@@ -90,12 +93,12 @@ public final class PhieuTiepNhanDAO extends BaseDao<PhieuTiepNhan> {
                 """;
         List<VanDeKyThuat> danhSach = new ArrayList<>();
         try (PreparedStatement ps = connection.prepareStatement(sqlCon)) {
-            ps.setString(1, maPhieuTiepNhan);
+            ps.setString(1, phieuTiepNhan.getMaPhieuTiepNhan());
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     VanDeKyThuat vanDe = new VanDeKyThuat();
                     vanDe.setMaVanDe(rs.getString("maVanDe"));
-                    vanDe.setMaPhieuTiepNhan(rs.getString("maPhieuTiepNhan"));
+                    vanDe.setPhieuTiepNhan(phieuTiepNhan);
                     vanDe.setTieuDe(rs.getString("tieuDe"));
                     vanDe.setMoTa(rs.getString("moTa"));
                     vanDe.setMucDoUuTien(rs.getInt("mucDoUuTien"));
@@ -132,7 +135,7 @@ public final class PhieuTiepNhanDAO extends BaseDao<PhieuTiepNhan> {
                     : TrangThaiPhieuTiepNhan.TIEP_NHAN.name());
             ps.setString(5, phieu.getNhanVien() == null ? null : phieu.getNhanVien().getMaNhanVien());
             ps.setString(6, phieu.getKhachHang() == null ? null : phieu.getKhachHang().getMaKhachHang());
-            ps.setString(7, phieu.getBienSo());
+            ps.setString(7, phieu.getXe().getBienSo());
             return ps.executeUpdate() > 0;
         }
     }

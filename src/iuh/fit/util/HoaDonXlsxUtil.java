@@ -178,7 +178,7 @@ public final class HoaDonXlsxUtil {
             dong++,
             0,
             I18nReaderUtil.get("app.hoaDon.in.bienSo"),
-            giaTri(data.phieuTiepNhan().getBienSo()));
+            giaTri(data.phieuTiepNhan().getXe().getBienSo()));
 
     var nhanVien = data.phieuTiepNhan().getNhanVien();
 

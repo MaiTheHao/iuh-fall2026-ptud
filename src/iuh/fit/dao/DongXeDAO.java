@@ -2,6 +2,7 @@ package iuh.fit.dao;
 
 import iuh.fit.core.config.DatabaseConfig;
 import iuh.fit.entity.DongXe;
+import iuh.fit.entity.HangXe;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -45,7 +46,7 @@ public final class DongXeDAO extends BaseDao<DongXe> {
         try (Connection conn = DatabaseConfig.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, dongXe.getMaDongXe());
-            ps.setString(2, dongXe.getMaHangXe());
+            ps.setString(2, dongXe.getHangXe().getMaHangXe());
             ps.setString(3, dongXe.getTen());
             ps.executeUpdate();
         }
@@ -56,7 +57,7 @@ public final class DongXeDAO extends BaseDao<DongXe> {
                 UPDATE DongXe SET maHangXe = ?, ten = ? WHERE maDongXe = ?""";
         try (Connection conn = DatabaseConfig.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, dongXe.getMaHangXe());
+            ps.setString(1, dongXe.getHangXe().getMaHangXe());
             ps.setString(2, dongXe.getTen());
             ps.setString(3, dongXe.getMaDongXe());
             ps.executeUpdate();
@@ -102,8 +103,9 @@ public final class DongXeDAO extends BaseDao<DongXe> {
     protected DongXe mapRow(ResultSet rs) throws SQLException {
         return new DongXe(
                 rs.getString("maDongXe"),
-                rs.getString("maHangXe"),
-                rs.getString("ten"),
-                rs.getString("tenHangXe"));
+                new HangXe(
+                        rs.getString("maHangXe"),
+                        rs.getString("tenHangXe")),
+                rs.getString("ten"));
     }
 }

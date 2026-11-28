@@ -260,7 +260,7 @@ public class HoaDonService {
     Map<String, String> bienSoTheoPhieu = new HashMap<>();
     for (PhieuTiepNhan phieu : danhSachPhieu) {
       bienSoTheoPhieu.put(phieu.getMaPhieuTiepNhan(),
-              phieu.getBienSo() == null ? "" : phieu.getBienSo());
+              phieu.getXe() == null || phieu.getXe().getBienSo() == null ? "" : phieu.getXe().getBienSo());
     }
     return bienSoTheoPhieu;
   }

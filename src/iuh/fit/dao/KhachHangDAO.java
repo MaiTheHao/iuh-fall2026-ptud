@@ -1,6 +1,9 @@
 package iuh.fit.dao;
 
 import iuh.fit.core.config.DatabaseConfig;
+import iuh.fit.entity.DoiXe;
+import iuh.fit.entity.DongXe;
+import iuh.fit.entity.HangXe;
 import iuh.fit.entity.KhachHang;
 import iuh.fit.entity.Xe;
 
@@ -183,16 +186,21 @@ public final class KhachHangDAO extends BaseDao<KhachHang> {
             ps.setString(1, maKhachHang);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Xe xe = new Xe(
-                            rs.getString("bienSo"),
+                    HangXe hangXe = new HangXe(
+                            rs.getString("maHangXe"),
+                            rs.getString("tenHangXe"));
+                    DongXe dongXe = new DongXe(
+                            rs.getString("maDongXe"),
+                            hangXe,
+                            rs.getString("tenDongXe"));
+                    DoiXe doiXe = new DoiXe(
                             rs.getString("maDoiXe"),
-                            rs.getInt("odo"));
-                    xe.setMaHangXe(rs.getString("maHangXe"));
-                    xe.setMaDongXe(rs.getString("maDongXe"));
-                    xe.setTenHangXe(rs.getString("tenHangXe"));
-                    xe.setTenDongXe(rs.getString("tenDongXe"));
-                    xe.setNamSX(rs.getInt("namSX"));
-                    list.add(xe);
+                            dongXe,
+                            rs.getInt("namSX"));
+                    list.add(new Xe(
+                            rs.getString("bienSo"),
+                            doiXe,
+                            rs.getInt("odo")));
                 }
             }
         }

@@ -417,7 +417,7 @@ public class LapHoaDonPage extends AbstractPage {
 				p.getMoTa(), p.getAnhUrl(), p.getDonGiaNhap(),
 				Math.max(0, p.getSoLuongTon() + soLuongGoc.getOrDefault(p.getMaSanPham(), 0)
 						- daChon.getOrDefault(p.getMaSanPham(), 0)),
-				p.getMaNhaCungCap());
+				p.getNhaCungCap());
 	}
 
 	private void themPhuTung() {

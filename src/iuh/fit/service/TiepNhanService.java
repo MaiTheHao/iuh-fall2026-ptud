@@ -3,6 +3,7 @@ package iuh.fit.service;
 import iuh.fit.dao.KhachHangXeDAO;
 import iuh.fit.dao.TransactionScope;
 import iuh.fit.dto.TiepNhanFormData;
+import iuh.fit.entity.DoiXe;
 import iuh.fit.entity.KhachHang;
 import iuh.fit.entity.KhachHangXe;
 import iuh.fit.entity.PhieuTiepNhan;
@@ -61,7 +62,7 @@ public class TiepNhanService {
                 }
                 xe = new Xe();
                 xe.setBienSo(data.bienSo());
-                xe.setMaDoiXe(data.maDoiXe());
+                xe.setDoiXe(new DoiXe(data.maDoiXe()));
                 xe.setOdo(data.odo() == null ? 0 : data.odo());
                 this.xeService.create(scope, xe);
             }
@@ -75,7 +76,7 @@ public class TiepNhanService {
             }
 
             PhieuTiepNhan phieu = new PhieuTiepNhan();
-            phieu.setBienSo(bienSo);
+            phieu.setXe(xe);
             phieu.setKhachHang(khachHang);
             phieu.setMoTa(data.moTa());
             phieu.setTrangThai(TrangThaiPhieuTiepNhan.TIEP_NHAN);

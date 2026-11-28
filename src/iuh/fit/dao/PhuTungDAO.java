@@ -1,21 +1,28 @@
 package iuh.fit.dao;
 
 import iuh.fit.core.config.DatabaseConfig;
+import iuh.fit.entity.NhaCungCap;
 import iuh.fit.entity.PhuTung;
+import iuh.fit.enumeration.TrangThaiNhaCungCap;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 public final class PhuTungDAO extends BaseDao<PhuTung> {
 
     private static final String SQL_SELECT = """
-            SELECT maPhuTung, tenPhuTung, moTa, anhUrl,
-                   donGiaNhap, soLuongTon, maNhaCungCap
-            FROM PhuTung
+            SELECT p.maPhuTung, p.tenPhuTung, p.moTa, p.anhUrl,
+                   p.donGiaNhap, p.soLuongTon,
+                   n.maNhaCungCap, n.tenNhaCungCap, n.sdt, n.email, n.diaChi,
+                   n.trangThai AS trangThaiNhaCungCap, n.ghiChu AS ghiChuNhaCungCap,
+                   n.ngayTao AS ngayTaoNhaCungCap
+            FROM PhuTung p
+            JOIN NhaCungCap n ON n.maNhaCungCap = p.maNhaCungCap
             """;
 
     public Optional<PhuTung> findById(String maPhuTung)
@@ -44,7 +51,7 @@ public final class PhuTungDAO extends BaseDao<PhuTung> {
             ps.setString(4, phuTung.getAnhUrl());
             ps.setDouble(5, phuTung.getDonGiaNhap());
             ps.setInt(6, phuTung.getSoLuongTon());
-            ps.setString(7, phuTung.getMaNhaCungCap());
+            ps.setString(7, phuTung.getNhaCungCap().getMaNhaCungCap());
 
             ps.executeUpdate();
         }
@@ -68,7 +75,7 @@ public final class PhuTungDAO extends BaseDao<PhuTung> {
             ps.setString(2, phuTung.getMoTa());
             ps.setString(3, phuTung.getAnhUrl());
             ps.setDouble(4, phuTung.getDonGiaNhap());
-            ps.setString(5, phuTung.getMaNhaCungCap());
+            ps.setString(5, phuTung.getNhaCungCap().getMaNhaCungCap());
             ps.setString(6, phuTung.getMaSanPham());
 
             ps.executeUpdate();
@@ -150,6 +157,15 @@ public final class PhuTungDAO extends BaseDao<PhuTung> {
 
     @Override
     protected PhuTung mapRow(ResultSet rs) throws SQLException {
+        NhaCungCap nhaCungCap = new NhaCungCap(
+                rs.getString("maNhaCungCap"),
+                rs.getString("tenNhaCungCap"),
+                rs.getString("sdt"),
+                rs.getString("email"),
+                rs.getString("diaChi"),
+                TrangThaiNhaCungCap.valueOf(rs.getString("trangThaiNhaCungCap")),
+                rs.getString("ghiChuNhaCungCap"),
+                rs.getObject("ngayTaoNhaCungCap", LocalDateTime.class));
         return new PhuTung(
                 rs.getString("maPhuTung"),
                 rs.getString("tenPhuTung"),
@@ -157,6 +173,6 @@ public final class PhuTungDAO extends BaseDao<PhuTung> {
                 rs.getString("anhUrl"),
                 rs.getDouble("donGiaNhap"),
                 rs.getInt("soLuongTon"),
-                rs.getString("maNhaCungCap"));
+                nhaCungCap);
     }
 }

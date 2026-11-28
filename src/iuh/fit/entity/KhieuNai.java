@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 
 public class KhieuNai {
     private String maKhieuNai;
-    private String maKhachHang;
-    private String maPhieuTiepNhan;
+    private KhachHang khachHang;
+    private PhieuTiepNhan phieuTiepNhan;
     private String noiDung;
     private TrangThaiKhieuNai trangThai;
     private LocalDateTime ngayTao;
@@ -15,11 +15,11 @@ public class KhieuNai {
     public KhieuNai() {
     }
 
-    public KhieuNai(String maKhieuNai, String maKhachHang, String maPhieuTiepNhan, String noiDung,
+    public KhieuNai(String maKhieuNai, KhachHang khachHang, PhieuTiepNhan phieuTiepNhan, String noiDung,
             TrangThaiKhieuNai trangThai, LocalDateTime ngayTao) {
         this.maKhieuNai = maKhieuNai;
-        this.maKhachHang = maKhachHang;
-        this.maPhieuTiepNhan = maPhieuTiepNhan;
+        this.khachHang = khachHang;
+        this.phieuTiepNhan = phieuTiepNhan;
         this.noiDung = noiDung;
         this.trangThai = trangThai;
         this.ngayTao = ngayTao;
@@ -33,20 +33,20 @@ public class KhieuNai {
         this.maKhieuNai = maKhieuNai;
     }
 
-    public String getMaKhachHang() {
-        return maKhachHang;
+    public KhachHang getKhachHang() {
+        return khachHang;
     }
 
-    public void setMaKhachHang(String maKhachHang) {
-        this.maKhachHang = maKhachHang;
+    public void setKhachHang(KhachHang khachHang) {
+        this.khachHang = khachHang;
     }
 
-    public String getMaPhieuTiepNhan() {
-        return maPhieuTiepNhan;
+    public PhieuTiepNhan getPhieuTiepNhan() {
+        return phieuTiepNhan;
     }
 
-    public void setMaPhieuTiepNhan(String maPhieuTiepNhan) {
-        this.maPhieuTiepNhan = maPhieuTiepNhan;
+    public void setPhieuTiepNhan(PhieuTiepNhan phieuTiepNhan) {
+        this.phieuTiepNhan = phieuTiepNhan;
     }
 
     public String getNoiDung() {
