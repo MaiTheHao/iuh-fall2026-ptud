@@ -27,7 +27,6 @@ import iuh.fit.service.DichVuService;
 import iuh.fit.service.HoaDonService;
 import iuh.fit.service.PhieuTiepNhanService;
 import iuh.fit.service.PhuTungService;
-import iuh.fit.service.ThanhToanService;
 import iuh.fit.service.VoucherService;
 import iuh.fit.util.I18nReaderUtil;
 
@@ -59,7 +58,6 @@ public class LapHoaDonPage extends AbstractPage {
 	private final VoucherService voucherService = new VoucherService();
 	private final DichVuService dichVuService = new DichVuService();
 	private final PhuTungService phuTungService = new PhuTungService();
-	private final ThanhToanService thanhToanService = new ThanhToanService();
 
 	private final DecimalFormat currencyFormat = new DecimalFormat("#,##0");
 
@@ -764,7 +762,7 @@ private void thanhToan() {
     }
 
     try {
-        this.thanhToanService.thanhToan(
+        this.hoaDonService.thanhToan(
                 this.maHoaDonHienTai,
                 dlgThanhToan.phuongThuc(),
                 dlgThanhToan.ghiChu()

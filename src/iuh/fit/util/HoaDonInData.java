@@ -6,18 +6,15 @@ import iuh.fit.entity.KhachHang;
 import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuTiepNhan;
 import iuh.fit.entity.SanPham;
-import iuh.fit.entity.ThanhToan;
 import iuh.fit.service.HoaDonService;
 import iuh.fit.service.KhachHangService;
 import iuh.fit.service.NhanVienService;
 import iuh.fit.service.PhieuTiepNhanService;
-import iuh.fit.service.ThanhToanService;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Dữ liệu đã chuẩn hoá để dựng ảnh hoá đơn, gồm thông tin chung và các dòng in.
@@ -29,8 +26,7 @@ public record HoaDonInData(
         double tongGoc,
         double mucGiam,
         BigDecimal soTienGiam,
-        BigDecimal thucThu,
-        Optional<ThanhToan> thanhToan) {
+        BigDecimal thucThu) {
 
   private static final String ERROR_PHIEU_NOT_FOUND = "app.phieuTiepNhan.khongTonTai";
 
@@ -42,16 +38,10 @@ public record HoaDonInData(
 
   private static final NhanVienService nhanVienService = new NhanVienService();
 
-  private static final ThanhToanService thanhToanService = new ThanhToanService();
-
   public HoaDonInData {
     danhSachDong = danhSachDong == null
             ? List.of()
             : List.copyOf(danhSachDong);
-
-    thanhToan = thanhToan == null
-            ? Optional.empty()
-            : thanhToan;
   }
 
   public record DongIn(
@@ -114,8 +104,6 @@ public record HoaDonInData(
             .subtract(thucThu)
             .max(BigDecimal.ZERO);
 
-    Optional<ThanhToan> thanhToan = thanhToanService.timTheoHoaDon(maHoaDon);
-
     return new HoaDonInData(
             hoaDon,
             phieu,
@@ -123,8 +111,7 @@ public record HoaDonInData(
             tongGoc,
             mucGiam,
             soTienGiam,
-            thucThu,
-            thanhToan);
+            thucThu);
   }
 
   private static DongIn taoDongIn(ChiTietHoaDon chiTiet) {

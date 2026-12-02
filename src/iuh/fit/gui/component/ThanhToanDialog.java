@@ -396,7 +396,7 @@ public class ThanhToanDialog extends JDialog {
   private void hienThiQrFallback() {
     this.lblTrangThaiQr.setText(I18nReaderUtil.get("app.thanhToan.qrLoi"));
 
-    try (InputStream dauVao = getClass().getClassLoader().getResourceAsStream("resources/qr.jpg")) {
+    try (InputStream dauVao = getClass().getClassLoader().getResourceAsStream("resources/default_qr.jpg")) {
 
       if (dauVao == null) {
         this.lblAnhQr.setIcon(null);

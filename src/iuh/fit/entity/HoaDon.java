@@ -1,7 +1,9 @@
 package iuh.fit.entity;
 
+import iuh.fit.enumeration.PhuongThucThanhToan;
 import iuh.fit.enumeration.TrangThaiHoaDon;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +18,10 @@ public class HoaDon {
     private LocalDateTime ngayTao;
     private LocalDateTime thoiGianThanhToan;
     private Double mucGiamApDung;
+    private PhuongThucThanhToan phuongThucThanhToan;
+    private BigDecimal soTienThanhToan;
+    private NhanVien nhanVienThuTien;
+    private String ghiChuThanhToan;
     private List<ChiTietHoaDon> danhSachChiTietHoaDon = new ArrayList<>();
 
     public HoaDon() {
@@ -108,6 +114,42 @@ public class HoaDon {
 
     public void setMucGiamApDung(Double mucGiamApDung) {
         this.mucGiamApDung = mucGiamApDung;
+    }
+
+    public PhuongThucThanhToan getPhuongThucThanhToan() {
+        return phuongThucThanhToan;
+    }
+
+    public void setPhuongThucThanhToan(PhuongThucThanhToan phuongThucThanhToan) {
+        this.phuongThucThanhToan = phuongThucThanhToan;
+    }
+
+    public BigDecimal getSoTienThanhToan() {
+        return soTienThanhToan;
+    }
+
+    public void setSoTienThanhToan(BigDecimal soTienThanhToan) {
+        this.soTienThanhToan = soTienThanhToan;
+    }
+
+    public NhanVien getNhanVienThuTien() {
+        return nhanVienThuTien;
+    }
+
+    public void setNhanVienThuTien(NhanVien nhanVienThuTien) {
+        this.nhanVienThuTien = nhanVienThuTien;
+    }
+
+    public String getGhiChuThanhToan() {
+        return ghiChuThanhToan;
+    }
+
+    public void setGhiChuThanhToan(String ghiChuThanhToan) {
+        this.ghiChuThanhToan = ghiChuThanhToan;
+    }
+
+    public boolean coThongTinThanhToan() {
+        return thoiGianThanhToan != null;
     }
 
     public List<ChiTietHoaDon> getDanhSachChiTietHoaDon() {

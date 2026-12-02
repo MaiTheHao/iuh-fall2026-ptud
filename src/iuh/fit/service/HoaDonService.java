@@ -1,5 +1,6 @@
 package iuh.fit.service;
 
+import iuh.fit.core.context.AppContext;
 import iuh.fit.dao.HoaDonDAO;
 import iuh.fit.dao.KhachHangDAO;
 import iuh.fit.dao.PhieuTiepNhanDAO;
@@ -11,6 +12,7 @@ import iuh.fit.dto.PaginatedResult;
 import iuh.fit.entity.ChiTietHoaDon;
 import iuh.fit.entity.HoaDon;
 import iuh.fit.entity.KhachHang;
+import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuTiepNhan;
 import iuh.fit.entity.PhuTung;
 import iuh.fit.entity.Voucher;
@@ -20,6 +22,7 @@ import iuh.fit.enumeration.TrangThaiHoaDon;
 import iuh.fit.util.TextNormalizerUtil;
 import iuh.fit.util.TinhTienUtil;
 
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -149,8 +152,47 @@ public class HoaDonService {
     return this.getById(maHoaDon);
   }
 
-  public HoaDon thanhToan(String maHoaDon) throws SQLException {
-    new ThanhToanService().thanhToan(maHoaDon, PhuongThucThanhToan.TIEN_MAT, null);
+  public HoaDon thanhToan(String maHoaDon, PhuongThucThanhToan phuongThuc, String ghiChu)
+          throws SQLException {
+    if (maHoaDon == null || maHoaDon.isBlank()) {
+      throw new IllegalArgumentException(ERROR_TRANG_THAI);
+    }
+    if (phuongThuc == null) {
+      throw new IllegalArgumentException(ERROR_TRANG_THAI);
+    }
+
+    HoaDon hoaDon = this.getById(maHoaDon);
+    if (hoaDon.getTrangThaiHoaDon() != TrangThaiHoaDon.CHO_THANH_TOAN) {
+      throw new IllegalStateException(ERROR_TRANG_THAI);
+    }
+
+    LocalDateTime now = LocalDateTime.now();
+    double mucGiamChot;
+    if (hoaDon.getMucGiamApDung() != null) {
+      mucGiamChot = TinhTienUtil.mucGiam(hoaDon.getMucGiamApDung());
+    } else if (hoaDon.getVoucher() != null) {
+      mucGiamChot = this.tinhMucGiam(hoaDon);
+    } else {
+      mucGiamChot = 0.0;
+    }
+    double tongGoc = this.tinhTongTienGoc(hoaDon);
+    BigDecimal soTien = TinhTienUtil.thucThu(tongGoc, mucGiamChot);
+    NhanVien nhanVien = AppContext.getInstance().getCurrentUser();
+    String ghiChuChuan = ghiChu == null || ghiChu.isBlank() ? null : ghiChu.trim();
+
+    hoaDon.setPhuongThucThanhToan(phuongThuc);
+    hoaDon.setSoTienThanhToan(soTien);
+    hoaDon.setThoiGianThanhToan(now);
+    hoaDon.setNhanVienThuTien(nhanVien);
+    hoaDon.setGhiChuThanhToan(ghiChuChuan);
+    hoaDon.setMucGiamApDung(mucGiamChot);
+
+    try (TransactionScope scope = TransactionScope.begin()) {
+      if (!this.hoaDonDAO.capNhatThanhToan(scope, hoaDon, now, mucGiamChot)) {
+        throw new IllegalStateException(ERROR_TRANG_THAI);
+      }
+      scope.commit();
+    }
     return this.getById(maHoaDon);
   }
 

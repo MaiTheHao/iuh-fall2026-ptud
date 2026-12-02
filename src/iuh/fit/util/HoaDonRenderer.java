@@ -1,9 +1,9 @@
 package iuh.fit.util;
 
 import iuh.fit.core.config.CuaHangConfig;
+import iuh.fit.entity.HoaDon;
 import iuh.fit.entity.KhachHang;
 import iuh.fit.entity.NhanVien;
-import iuh.fit.entity.ThanhToan;
 import iuh.fit.enumeration.TrangThaiHoaDon;
 
 import java.awt.BasicStroke;
@@ -340,7 +340,7 @@ public final class HoaDonRenderer {
         graphics.setColor(MAU_CHU);
         veTrai(graphics, layNhan("thongTinThanhToan"), LE, y + 9);
 
-        if (data.thanhToan().isEmpty()) {
+        if (!data.hoaDon().coThongTinThanhToan()) {
             graphics.setFont(F_NHO_DAM);
             graphics.setColor(MAU_CHU_CHO_THANH_TOAN);
             veTrai(graphics, catEllipsis(graphics.getFontMetrics(),
@@ -349,25 +349,25 @@ public final class HoaDonRenderer {
             return y + 40;
         }
 
-        ThanhToan thanhToan = data.thanhToan().get();
+        HoaDon hoaDon = data.hoaDon();
 
-        String phuongThuc = thanhToan.getPhuongThuc() == null
+        String phuongThuc = hoaDon.getPhuongThucThanhToan() == null
                 ? ""
-                : thanhToan.getPhuongThuc().getI18NBusinessName();
-        String dongDau = ghep(phuongThuc, dinhDangNgay(thanhToan.getThoiGian()));
+                : hoaDon.getPhuongThucThanhToan().getI18NBusinessName();
+        String dongDau = ghep(phuongThuc, dinhDangNgay(hoaDon.getThoiGianThanhToan()));
 
         graphics.setFont(F_NHO);
         graphics.setColor(MAU_CHU_MO);
         veTrai(graphics, catEllipsis(graphics.getFontMetrics(), dongDau, phai - LE), LE, y + 24);
 
-        String thuNgan = thanhToan.getNhanVien() == null
+        String thuNgan = hoaDon.getNhanVienThuTien() == null
                 ? ""
-                : thanhToan.getNhanVien().getTenHienThi();
+                : hoaDon.getNhanVienThuTien().getTenHienThi();
         veTrai(graphics, layNhan("nhanVienThuTien") + ": " + thuNgan, LE, y + 36);
 
-        if (thanhToan.getGhiChu() != null && !thanhToan.getGhiChu().isBlank()) {
+        if (hoaDon.getGhiChuThanhToan() != null && !hoaDon.getGhiChuThanhToan().isBlank()) {
             veTrai(graphics, layNhan("ghiChu") + ": "
-                    + catEllipsis(graphics.getFontMetrics(), thanhToan.getGhiChu(), phai - LE),
+                    + catEllipsis(graphics.getFontMetrics(), hoaDon.getGhiChuThanhToan(), phai - LE),
                     LE, y + 48);
             return y + 58;
         }

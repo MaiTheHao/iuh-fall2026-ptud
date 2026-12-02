@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="IUH Logo" width="580" height="580" />
+  <img src="./logo.png" alt="IUH Logo" width="580" height="580" />
 </p>
 
 # Đề Tài Môn Phát Triển Ứng Dụng - IUH

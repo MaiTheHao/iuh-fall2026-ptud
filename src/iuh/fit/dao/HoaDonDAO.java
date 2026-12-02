@@ -5,13 +5,16 @@ import iuh.fit.entity.ChiTietHoaDon;
 import iuh.fit.entity.DichVu;
 import iuh.fit.entity.HoaDon;
 import iuh.fit.entity.NhaCungCap;
+import iuh.fit.entity.NhanVien;
 import iuh.fit.entity.PhieuTiepNhan;
 import iuh.fit.entity.PhuTung;
 import iuh.fit.entity.SanPham;
 import iuh.fit.entity.Voucher;
 import iuh.fit.enumeration.LoaiSanPham;
+import iuh.fit.enumeration.PhuongThucThanhToan;
 import iuh.fit.enumeration.TrangThaiHoaDon;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -28,9 +31,12 @@ import java.util.Optional;
 public final class HoaDonDAO extends BaseDao<HoaDon> {
 
     private static final String SQL_SELECT = """
-            SELECT maHoaDon, maPhieuTiepNhan, maVoucher, trangThaiHoaDon,
-                   lyDoHuy, ghiChu, ngayTao, thoiGianThanhToan, mucGiamApDung
-            FROM HoaDon
+            SELECT hd.maHoaDon, hd.maPhieuTiepNhan, hd.maVoucher, hd.trangThaiHoaDon,
+                   hd.lyDoHuy, hd.ghiChu, hd.ngayTao, hd.thoiGianThanhToan, hd.mucGiamApDung,
+                   hd.phuongThucThanhToan, hd.soTienThanhToan, hd.maNhanVienThuTien,
+                   hd.ghiChuThanhToan, nv.hoTen AS tenNhanVienThuTien
+            FROM HoaDon hd
+            LEFT JOIN NhanVien nv ON nv.maNhanVien = hd.maNhanVienThuTien
             """;
 
     private static final String SQL_SELECT_CHI_TIET = """
@@ -45,7 +51,7 @@ public final class HoaDonDAO extends BaseDao<HoaDon> {
 
     public Optional<HoaDon> findById(String maHoaDon) throws SQLException {
         try (Connection connection = DatabaseConfig.getConnection()) {
-            Optional<HoaDon> found = findOne(connection, SQL_SELECT + " WHERE maHoaDon = ?", maHoaDon);
+            Optional<HoaDon> found = findOne(connection, SQL_SELECT + " WHERE hd.maHoaDon = ?", maHoaDon);
             if (found.isEmpty()) {
                 return Optional.empty();
             }
@@ -61,7 +67,7 @@ public final class HoaDonDAO extends BaseDao<HoaDon> {
         }
         try (Connection connection = DatabaseConfig.getConnection()) {
             Optional<HoaDon> found = findOne(connection,
-                    SQL_SELECT + " WHERE maPhieuTiepNhan = ? ORDER BY ngayTao DESC", maPhieuTiepNhan);
+                    SQL_SELECT + " WHERE hd.maPhieuTiepNhan = ? ORDER BY hd.ngayTao DESC", maPhieuTiepNhan);
             if (found.isEmpty()) {
                 return Optional.empty();
             }
@@ -209,11 +215,13 @@ public final class HoaDonDAO extends BaseDao<HoaDon> {
         }
     }
 
-    public boolean capNhatThanhToan(TransactionScope scope, String maHoaDon, LocalDateTime thoiGian,
+    public boolean capNhatThanhToan(TransactionScope scope, HoaDon hoaDon, LocalDateTime thoiGian,
             Double mucGiamApDung) throws SQLException {
         String sql = """
                 UPDATE HoaDon
-                SET trangThaiHoaDon = ?, thoiGianThanhToan = ?, mucGiamApDung = ?
+                SET trangThaiHoaDon = ?, thoiGianThanhToan = ?, mucGiamApDung = ?,
+                    phuongThucThanhToan = ?, soTienThanhToan = ?, maNhanVienThuTien = ?,
+                    ghiChuThanhToan = ?
                 WHERE maHoaDon = ? AND trangThaiHoaDon = ?
                 """;
         try (PreparedStatement ps = scope.getConnection().prepareStatement(sql)) {
@@ -224,8 +232,37 @@ public final class HoaDonDAO extends BaseDao<HoaDon> {
             } else {
                 ps.setDouble(3, mucGiamApDung);
             }
-            ps.setString(4, maHoaDon);
-            ps.setString(5, TrangThaiHoaDon.CHO_THANH_TOAN.name());
+
+            if (hoaDon.getPhuongThucThanhToan() == null) {
+                ps.setNull(4, Types.VARCHAR);
+            } else {
+                ps.setString(4, hoaDon.getPhuongThucThanhToan().name());
+            }
+
+            BigDecimal soTien = hoaDon.getSoTienThanhToan();
+            if (soTien == null) {
+                ps.setNull(5, Types.DECIMAL);
+            } else {
+                ps.setBigDecimal(5, soTien);
+            }
+
+            String maNhanVien = hoaDon.getNhanVienThuTien() == null
+                    ? null
+                    : hoaDon.getNhanVienThuTien().getMaNhanVien();
+            if (maNhanVien == null) {
+                ps.setNull(6, Types.VARCHAR);
+            } else {
+                ps.setString(6, maNhanVien);
+            }
+
+            if (hoaDon.getGhiChuThanhToan() == null) {
+                ps.setNull(7, Types.NVARCHAR);
+            } else {
+                ps.setString(7, hoaDon.getGhiChuThanhToan());
+            }
+
+            ps.setString(8, hoaDon.getMaHoaDon());
+            ps.setString(9, TrangThaiHoaDon.CHO_THANH_TOAN.name());
             return ps.executeUpdate() > 0;
         }
     }
@@ -244,6 +281,22 @@ public final class HoaDonDAO extends BaseDao<HoaDon> {
         hoaDon.setThoiGianThanhToan(rs.getObject("thoiGianThanhToan", LocalDateTime.class));
         double mucGiamApDung = rs.getDouble("mucGiamApDung");
         hoaDon.setMucGiamApDung(rs.wasNull() ? null : mucGiamApDung);
+
+        String phuongThuc = rs.getString("phuongThucThanhToan");
+        hoaDon.setPhuongThucThanhToan(phuongThuc == null
+                ? null
+                : PhuongThucThanhToan.valueOf(phuongThuc));
+
+        hoaDon.setSoTienThanhToan(rs.getBigDecimal("soTienThanhToan"));
+
+        String maNhanVienThuTien = rs.getString("maNhanVienThuTien");
+        if (maNhanVienThuTien != null) {
+            NhanVien nhanVien = new NhanVien(maNhanVienThuTien);
+            nhanVien.setHoTen(rs.getString("tenNhanVienThuTien"));
+            hoaDon.setNhanVienThuTien(nhanVien);
+        }
+
+        hoaDon.setGhiChuThanhToan(rs.getString("ghiChuThanhToan"));
         return hoaDon;
     }
 

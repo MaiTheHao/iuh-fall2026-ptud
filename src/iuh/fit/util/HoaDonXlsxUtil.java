@@ -1,8 +1,8 @@
 package iuh.fit.util;
 
 import iuh.fit.core.config.CuaHangConfig;
+import iuh.fit.entity.HoaDon;
 import iuh.fit.entity.KhachHang;
-import iuh.fit.entity.ThanhToan;
 
 import org.dhatim.fastexcel.Workbook;
 import org.dhatim.fastexcel.Worksheet;
@@ -275,7 +275,7 @@ public final class HoaDonXlsxUtil {
 
     dong++;
 
-    if (data.thanhToan().isEmpty()) {
+    if (!data.hoaDon().coThongTinThanhToan()) {
       worksheet.range(dong, 0, dong, 4).merge();
 
       worksheet.value(
@@ -287,52 +287,52 @@ public final class HoaDonXlsxUtil {
       return;
     }
 
-    ThanhToan thanhToan = data.thanhToan().get();
+    HoaDon hoaDon = data.hoaDon();
 
     ghiNhanVaGiaTri(
             worksheet,
             dong++,
             0,
             I18nReaderUtil.get("app.hoaDon.in.phuongThuc"),
-            thanhToan.getPhuongThuc() == null
+            hoaDon.getPhuongThucThanhToan() == null
                     ? ""
                     : I18nReaderUtil.get(
-                            thanhToan.getPhuongThuc().getI18nKey()));
+                            hoaDon.getPhuongThucThanhToan().getI18nKey()));
 
     ghiNhanVaGiaTri(
             worksheet,
             dong++,
             0,
             I18nReaderUtil.get("app.hoaDon.in.thoiGian"),
-            dinhDangNgay(thanhToan.getThoiGian()));
+            dinhDangNgay(hoaDon.getThoiGianThanhToan()));
 
     ghiNhanVaTien(
             worksheet,
             dong++,
             I18nReaderUtil.get(
                     "app.hoaDon.in.soTienThanhToan"),
-            thanhToan.getSoTien() == null
-                    ? 0
-                    : thanhToan.getSoTien().doubleValue());
+            hoaDon.getSoTienThanhToan() == null
+                    ? data.thucThu().doubleValue()
+                    : hoaDon.getSoTienThanhToan().doubleValue());
 
     ghiNhanVaGiaTri(
             worksheet,
             dong++,
             0,
             I18nReaderUtil.get("app.hoaDon.in.nhanVienThuTien"),
-            thanhToan.getNhanVien() == null
+            hoaDon.getNhanVienThuTien() == null
                     ? ""
-                    : thanhToan.getNhanVien().getTenHienThi());
+                    : hoaDon.getNhanVienThuTien().getTenHienThi());
 
-    if (thanhToan.getGhiChu() != null
-            && !thanhToan.getGhiChu().isBlank()) {
+    if (hoaDon.getGhiChuThanhToan() != null
+            && !hoaDon.getGhiChuThanhToan().isBlank()) {
 
       ghiNhanVaGiaTri(
               worksheet,
               dong,
               0,
               I18nReaderUtil.get("app.hoaDon.in.ghiChu"),
-              thanhToan.getGhiChu());
+              hoaDon.getGhiChuThanhToan());
     }
   }
 
